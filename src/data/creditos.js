@@ -1,5 +1,9 @@
 // Fotos do Open Food Facts (CC BY-SA 3.0): arquivo em public/img -> código de barras. Detalhes em public/img/CREDITOS.md
 export const CREDITOS = {
+  'suco-uva-1l': '7891141033971',
+  'sal-grosso-1kg': '7896035210018',
+  'cafe-250': '7891021006927',
+  'leite-1l': '7891025101604',
   'antarctica-350-pack12': '7891991000796',
   'michelob-330': '7891991299619',
   'skol-350-pack12': '7891149200504',

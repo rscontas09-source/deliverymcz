@@ -88,7 +88,7 @@ export const PRODUTOS = [
   p('guarana-zero-2l', 'Guaraná Antarctica Zero 2L', 'refri-energ zero-fit', 'Antarctica', 2000, 9.09, ['pet', '#A8621A', '#123B2A', 'GUARANÁ'], { s: 'refris', up: 1, img: 'guarana-zero-2l' }),
   p('pepsi-black-2l', 'Pepsi Black 2L', 'refri-energ zero-fit', 'Pepsi', 2000, 8.99, ['pet', '#3A0D12', '#1D1D1B', 'PEPSI'], { promo: [2, 8.79], s: 'refris', img: 'pepsi-black-2l' }),
   p('coca-2l', 'Coca-Cola Original 2L', 'refri-energ', 'Coca-Cola', 2000, 12.99, ['pet', '#3A1410', '#D9141E', 'COCA'], { s: 'refris', img: 'coca-2l' }), // EX
-  p('suco-uva-1l', 'Suco de Uva Integral 1L', 'refri-energ', 'Suco', 1000, 14.9, ['garrafa', '#4B1745', '#F0E6F2', 'UVA'], { s: 'refris' }), // EX
+  p('suco-uva-1l', 'Suco de Uva Integral Orgânico Aurora 1L', 'refri-energ', 'Aurora', 1000, 14.9, ['garrafa', '#4B1745', '#F0E6F2', 'UVA'], { s: 'refris', img: 'suco-uva-1l' }), // EX
   // Destilados
   p('combo-red-monster', 'Combo Whisky Red Label + 4 Monster Energy 473ml', 'destilados ofertas', 'Johnnie Walker', null, 139.9, ['destilado', '#B9721B', '#B5121B', 'COMBO'], { s: 'recomendados destilados', img: 'combo-red-monster' }),
   p('chivas-12-750', 'Whisky Chivas Regal 12 anos 750ml', 'destilados', 'Chivas', 750, 157.13, ['destilado', '#B9721B', '#7C1420', 'WHISKY'], { de: 174.59, s: 'destilados', img: 'chivas-12-750' }),
@@ -116,7 +116,7 @@ export const PRODUTOS = [
   // Churrasco (EX)
   p('carvao-3kg', 'Carvão Vegetal 3kg', 'churrasco', 'Carvão', null, 21.9, ['carvao', '#B48A5A', '#1D1D1B', 'CARVÃO']),
   p('espetinho-carne', 'Espetinho de Carne (5 unidades)', 'churrasco', 'Churrasco', null, 34.9, ['espeto', '#8A4B1E', '#5B2A12', '']),
-  p('sal-grosso-1kg', 'Sal Grosso para Churrasco 1kg', 'churrasco mercadinho', 'Churrasco', null, 5.49, ['saco', '#E9EEF1', '#2C7DB8', 'SAL']),
+  p('sal-grosso-1kg', 'Sal Grosso para Churrasco Cisne 1kg', 'churrasco mercadinho', 'Cisne', null, 5.49, ['saco', '#E9EEF1', '#2C7DB8', 'SAL'], { img: 'sal-grosso-1kg' }),
   // Águas e gelo. As duas primeiras nascem INDISPONÍVEIS (regra de estoque).
   p('agua-indaia-500', 'Água Mineral Indaiá 500ml', 'aguas-gelo zero-fit', 'Indaiá', 500, 2.18, ['agua', '#D3E9F5', '#E0661C', 'INDAIÁ'], { de: 2.29, disponivel: false, up: 1 }),
   p('agua-minalba-510', 'Água Sem Gás Minalba 510ml', 'aguas-gelo zero-fit', 'Minalba', 510, 2.79, ['agua', '#BFE3F5', '#1673B8', 'MINALBA'], { disponivel: false, up: 1, img: 'agua-minalba-510' }),
@@ -130,8 +130,8 @@ export const PRODUTOS = [
   p('brownie', 'Brownie de Chocolate 80g', 'sobremesas chocolates', 'Casa', null, 8.9, ['doce', '#5B2A12', '#2E1408', '']),
   p('kibon-flocos', 'Sorvete Kibon Flocos 1,5L', 'sorvetes', 'Kibon', null, 29.9, ['pote', '#C8202B', '#F7E9CF', 'FLOCOS'], { img: 'kibon-flocos' }),
   p('kibon-napolitano', 'Sorvete Kibon Napolitano 1,5L', 'sorvetes', 'Kibon', null, 29.9, ['pote', '#E58CA5', '#F7E9CF', 'NAPOLIT.'], { img: 'kibon-napolitano' }),
-  p('cafe-250', 'Café Torrado e Moído 250g', 'mercadinho', 'Café', null, 16.9, ['caixa', '#7A1F16', '#F3D9A5', 'CAFÉ']),
-  p('leite-1l', 'Leite Integral 1L', 'mercadinho', 'Leite', null, 6.49, ['caixa', '#2F7FE0', '#FFFFFF', 'LEITE']),
+  p('cafe-250', 'Café Melitta Extraforte 250g', 'mercadinho', 'Melitta', null, 16.9, ['caixa', '#7A1F16', '#F3D9A5', 'CAFÉ'], { img: 'cafe-250' }),
+  p('leite-1l', 'Leite Integral Paulista 1L', 'mercadinho', 'Paulista', null, 6.49, ['caixa', '#2F7FE0', '#FFFFFF', 'LEITE'], { img: 'leite-1l' }),
   p('copo-300-50', 'Copo Descartável 300ml (50 unidades)', 'conveniencia', 'Descartáveis', null, 8.99, ['copo', '#D8DEE2', '#FFFFFF', '']),
   p('guardanapo', 'Guardanapo de Papel (50 folhas)', 'conveniencia mercadinho', 'Descartáveis', null, 3.99, ['caixa', '#EDEFF0', '#7FB2D9', 'PAPEL']),
 ]

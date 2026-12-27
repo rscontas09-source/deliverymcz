@@ -1,6 +1,6 @@
 # Créditos das fotos de produtos
 
-As 29 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org), enviadas por colaboradores do projeto.
+As 33 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org), enviadas por colaboradores do projeto.
 
 - Licença: **Creative Commons Atribuição-CompartilhaIgual 3.0 (CC BY-SA 3.0)**, https://creativecommons.org/licenses/by-sa/3.0/deed.pt
 - Alterações: fundo recortado, imagem centralizada, redimensionada e convertida para WebP. Em `agua-minalba-510`, `smirnoff-ice-275` e `guarana-zero-2l` o brilho/branco geral da foto também foi ajustado. Os rótulos não foram editados. As versões recortadas seguem a mesma licença.
@@ -37,5 +37,9 @@ As 29 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org)
 | Antarctica 350ml, pack com 12 (montagem com a foto da lata) | `antarctica-350-pack12.webp` | 7891991000796 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/199/100/0796/1.jpg | https://world.openfoodfacts.org/product/7891991000796 |
 | Michelob Ultra 330ml (pequena área de vidro liso reconstruída) | `michelob-330.webp` | 7891991299619 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/199/129/9619/4.jpg | https://world.openfoodfacts.org/product/7891991299619 |
 | Skol 350ml, pack com 12 (montagem com a foto da lata) | `skol-350-pack12.webp` | 7891149200504 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/114/920/0504/3.jpg | https://world.openfoodfacts.org/product/7891149200504 |
+| Suco de Uva Integral Orgânico Aurora 1L | `suco-uva-1l.webp` | 7891141033971 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/114/103/3971/1.jpg | https://world.openfoodfacts.org/product/7891141033971 |
+| Sal Grosso para Churrasco Cisne 1kg | `sal-grosso-1kg.webp` | 7896035210018 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/603/521/0018/1.jpg | https://world.openfoodfacts.org/product/7896035210018 |
+| Café Melitta Extraforte 250g | `cafe-250.webp` | 7891021006927 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/102/100/6927/1.jpg | https://world.openfoodfacts.org/product/7891021006927 |
+| Leite Integral Paulista 1L | `leite-1l.webp` | 7891025101604 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/102/510/1604/1.jpg | https://world.openfoodfacts.org/product/7891025101604 |
 
 Em `combo-red-monster` as latas usam a mesma foto de `monster-473` (código 0708470220156, CC BY-SA 3.0).
