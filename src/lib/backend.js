@@ -42,15 +42,16 @@ export async function carregarCatalogo() {
       produtos: [...PRODUTOS.map((p) => ({ ...p, ...mud[p.id] })), ...extras],
       bairros: BAIRROS.map((b) => ({ ...b, ...bai[b.id] })),
       banners: BANNERS.map((b) => ({ ...b, ...ban[b.id] })),
+      pagamentoOnline: memoria.ler('demo:ajustes', {}).pagamento_online?.ativo ?? false,
     }
   }
-  const [produtos, bairros, banners] = await Promise.all(
-    ['produtos', 'bairros_taxas', 'banners'].map(async (t) => ok(await sb.from(t).select('*').order('ordem')))
+  const [produtos, bairros, banners, ajustes] = await Promise.all(
+    ['produtos', 'bairros_taxas', 'banners', 'ajustes'].map(async (t) => ok(await sb.from(t).select('*').order(t === 'ajustes' ? 'id' : 'ordem')))
   )
-  return { produtos, bairros, banners }
+  return { produtos, bairros, banners, pagamentoOnline: ajustes.some((a) => a.id === 'pagamento_online' && a.ativo) }
 }
 
-const TABELA_DEMO = { produtos: 'demo:produtos', bairros_taxas: 'demo:bairros', banners: 'demo:banners' }
+const TABELA_DEMO = { produtos: 'demo:produtos', bairros_taxas: 'demo:bairros', banners: 'demo:banners', ajustes: 'demo:ajustes' }
 export async function alterar(tabela, id, mudanca) {
   if (demo) {
     const k = TABELA_DEMO[tabela], m = memoria.ler(k, {})
@@ -149,7 +150,8 @@ export async function criarPedido(dados, conta) {
     const p = ok(await sb.rpc('criar_pedido', { p: dados }))
     return p
   }
-  const { produtos, bairros } = await carregarCatalogo()
+  const { produtos, bairros, pagamentoOnline } = await carregarCatalogo()
+  if (!pagamentoOnline && dados.pagamento.startsWith('mp_')) throw new Error('Pagamento online indisponível no momento. Escolha pagar na entrega.')
   const pedido_itens = dados.itens.map(({ produto_id, quantidade }) => {
     const p = produtos.find((x) => x.id === produto_id)
     if (!p?.disponivel) throw new Error(`${p?.nome ?? 'Produto'} está indisponível no momento`)

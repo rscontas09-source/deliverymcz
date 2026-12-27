@@ -8,7 +8,7 @@ export const useLoja = () => useContext(Ctx)
 const retorno = new URLSearchParams(location.search).get('pedido')
 
 export function LojaProvider({ children }) {
-  const [cat, setCat] = useState({ produtos: [], bairros: [], banners: [] })
+  const [cat, setCat] = useState({ produtos: [], bairros: [], banners: [], pagamentoOnline: false })
   const [estado, setEstado] = useState('carregando') // carregando | pronto | erro
   const [conta, setConta] = useState(null)
   const [contaPronta, setContaPronta] = useState(false)
@@ -46,7 +46,7 @@ export function LojaProvider({ children }) {
   }, [])
   useEffect(() => {
     recarregar()
-    const fins = [api.escutar('produtos', recarregar), api.escutar('bairros_taxas', recarregar)]
+    const fins = [api.escutar('produtos', recarregar), api.escutar('bairros_taxas', recarregar), api.escutar('ajustes', recarregar)]
     // o celular derruba o tempo real em segundo plano: atualiza ao voltar
     const v = () => document.visibilityState === 'visible' && recarregar()
     document.addEventListener('visibilitychange', v)

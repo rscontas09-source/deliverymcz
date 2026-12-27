@@ -161,15 +161,17 @@ function Bairro({ b }) {
 }
 
 function Ajustes({ abrirSupabase }) {
-  const { bairros, banners, recarregar, avisar } = useLoja()
+  const { bairros, banners, pagamentoOnline, recarregar, avisar } = useLoja()
   const [socios, setSocios] = useState([]), [email, setEmail] = useState('')
   const ler = () => api.listarSocios().then(setSocios).catch((e) => avisar(e.message))
   useEffect(() => { ler() }, []) // eslint-disable-line
   const socio = async (m, on) => { try { await api.definirSocio(m.trim().toLowerCase(), on); setEmail(''); ler(); avisar(on ? 'Sócio liberado' : 'Acesso removido') } catch (e) { avisar(e.message) } }
+  const online = async (ativo) => { try { await api.alterar('ajustes', 'pagamento_online', { ativo }); await recarregar(); avisar(ativo ? 'Pix e cartão liberados' : 'Pix e cartão pausados') } catch (e) { avisar(e.message) } }
   const banner = async (b, m) => { try { await api.alterar('banners', b.id, m); await recarregar(); avisar('Banner atualizado') } catch (e) { avisar(e.message) } }
   return (
     <div className="space-y-4 px-4">
       <section className="cartao"><h2 className="text-lg font-bold">Supabase</h2><p className="mb-3 text-tinta-2">{api.demo ? 'Desconectado: rodando em modo demonstração.' : 'Conectado.'}</p><button className="btn" onClick={abrirSupabase}>Configuração Supabase</button></section>
+      <section className="cartao flex items-center gap-3"><div className="flex-1"><h2 className="text-lg font-bold">Pix e cartão no app</h2><p className="text-sm text-tinta-2">Ligue só depois de configurar o Mercado Pago. Desligado, o cliente vê “Indisponível no momento”.</p></div><Chave ligado={pagamentoOnline} rotulo="Pix e cartão no app" aoMudar={online} /></section>
       <section className="cartao"><h2 className="text-lg font-bold">Frete por bairro</h2><p className="text-sm text-tinta-2">Valor somado à Rápida ({brl(ENTREGAS.rapida.preco)}) e à Turbo ({brl(ENTREGAS.turbo.preco)}). Desligue para pausar a entrega no bairro.</p><ul className="divide-y divide-linha">{bairros.map((b) => <Bairro key={b.id} b={b} />)}</ul></section>
       <section className="cartao"><h2 className="text-lg font-bold">Banners</h2><ul className="divide-y divide-linha">{banners.map((b) => <li key={b.id} className="py-3"><div className="mb-2 flex items-center gap-3">{urlImagem(b.imagem_url) && <img src={b.imagem_url} alt="" loading="lazy" className="h-14 w-14 rounded-xl object-cover" />}<b className="flex-1 leading-tight">{b.titulo}</b><Chave ligado={b.ativo} rotulo={`Banner ${b.titulo}`} aoMudar={(ativo) => banner(b, { ativo })} /></div>
         <input aria-label={`URL da imagem do banner ${b.titulo}`} className="campo" placeholder="URL da imagem (https://…)" defaultValue={b.imagem_url ?? ''} onBlur={(e) => { const u = e.target.value.trim() || null; if (u === (b.imagem_url ?? null)) return; u && !urlImagem(u) ? avisar('A URL deve começar com https://') : banner(b, { imagem_url: u }) }} /></li>)}</ul></section>

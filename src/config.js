@@ -28,4 +28,5 @@ export const STATUS = {
   cancelado: { nome: 'Cancelado' },
 }
 
+export const AVISO_PAGAMENTO = 'Indisponível no momento'
 export const AVISO_INDISPONIVEL = 'Indisponível no momento devido à alta demanda.'

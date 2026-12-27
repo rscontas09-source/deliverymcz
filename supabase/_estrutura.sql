@@ -60,6 +60,13 @@ create table if not exists public.banners (
 alter table public.banners add column if not exists formato text not null default 'largo' check (formato in ('largo','quadrado'));
 alter table public.banners add column if not exists produto_id text references public.produtos(id) on delete set null;
 
+-- Chaves liga/desliga da loja (Admin > Ajustes)
+create table if not exists public.ajustes (
+  id text primary key,
+  ativo boolean not null default false
+);
+insert into public.ajustes (id, ativo) values ('pagamento_online', false) on conflict (id) do nothing;
+
 create table if not exists public.pedidos (
   id uuid primary key default gen_random_uuid(),
   numero bigint generated always as identity (start with 1001),
@@ -176,6 +183,8 @@ begin
   if length(regexp_replace(coalesce(p ->> 'telefone', ''), '\D', '', 'g')) not between 10 and 13 then
     raise exception 'Informe um telefone com DDD'; end if;
   if v_entrega is null or v_entrega not in ('turbo','rapida') then raise exception 'Escolha a entrega'; end if;
+  if v_pag in ('mp_pix','mp_cartao') and not exists (select 1 from public.ajustes where id = 'pagamento_online' and ativo) then
+    raise exception 'Pagamento online indisponível no momento. Escolha pagar na entrega.'; end if;
 
   select adicional into v_adic from public.bairros_taxas where id = p ->> 'bairro_id' and ativo;
   if not found then raise exception 'Não entregamos nesse bairro no momento'; end if;
@@ -252,11 +261,12 @@ alter table public.perfis enable row level security;
 alter table public.bairros_taxas enable row level security;
 alter table public.produtos enable row level security;
 alter table public.banners enable row level security;
+alter table public.ajustes enable row level security;
 alter table public.pedidos enable row level security;
 alter table public.pedido_itens enable row level security;
 
-grant select on public.produtos, public.bairros_taxas, public.banners to anon, authenticated;
-grant insert, update, delete on public.produtos, public.bairros_taxas, public.banners to authenticated;
+grant select on public.produtos, public.bairros_taxas, public.banners, public.ajustes to anon, authenticated;
+grant insert, update, delete on public.produtos, public.bairros_taxas, public.banners, public.ajustes to authenticated;
 grant select on public.perfis, public.pedidos, public.pedido_itens to authenticated;
 -- cliente edita só nome/telefone; "papel" nunca pela API
 revoke insert, update, delete on public.perfis from anon, authenticated;
@@ -268,7 +278,7 @@ grant update (status, pagamento_status) on public.pedidos to authenticated;
 grant select, update on public.pedidos to service_role;
 
 do $$ declare t text; begin
-  foreach t in array array['produtos','bairros_taxas','banners'] loop
+  foreach t in array array['produtos','bairros_taxas','banners','ajustes'] loop
     execute format('drop policy if exists "leitura publica" on public.%I', t);
     execute format('create policy "leitura publica" on public.%I for select using (true)', t);
     execute format('drop policy if exists "admin insere" on public.%I', t);
@@ -295,7 +305,7 @@ create policy "ver itens" on public.pedido_itens for select to authenticated usi
 
 -- ---------- Tempo real ------------------------------------------------------
 do $$ declare t text; begin
-  foreach t in array array['produtos','pedidos','bairros_taxas'] loop
+  foreach t in array array['produtos','pedidos','bairros_taxas','ajustes'] loop
     if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t) then
       execute format('alter publication supabase_realtime add table public.%I', t);
     end if;
