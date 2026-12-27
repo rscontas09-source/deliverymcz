@@ -62,8 +62,8 @@ export const PRODUTOS = [
   // Cervejas: packs (prints)
   p('brahma-350-pack12', 'Brahma 350ml - Pack Econômico (12 unidades)', 'cerveja', 'Brahma', 350, 45.49, ['pack', '#A3161C', '#C9A45C', 'BRAHMA'], { un: 12, s: 'packs', img: 'brahma-350-pack12' }),
   p('brahma-473-pack12', 'Brahma 473ml - Pack Econômico (12 unidades)', 'cerveja', 'Brahma', 473, 57.49, ['pack', '#A3161C', '#C9A45C', 'BRAHMA'], { un: 12, s: 'packs' }),
-  p('skol-350-pack12', 'Skol 350ml - Pack Econômico (12 unidades)', 'cerveja', 'Skol', 350, 44.29, ['pack', '#F2C318', '#B5122F', 'SKOL'], { un: 12, s: 'packs' }),
-  p('antarctica-350-pack12', 'Antarctica 350ml - Pack Econômico (12 unidades)', 'cerveja', 'Antarctica', 350, 43.99, ['pack', '#2450A8', '#E8EDF6', 'ANTARCTICA'], { un: 12, s: 'packs' }), // EX
+  p('skol-350-pack12', 'Skol 350ml - Pack Econômico (12 unidades)', 'cerveja', 'Skol', 350, 44.29, ['pack', '#F2C318', '#B5122F', 'SKOL'], { un: 12, s: 'packs', img: 'skol-350-pack12' }),
+  p('antarctica-350-pack12', 'Antarctica 350ml - Pack Econômico (12 unidades)', 'cerveja', 'Antarctica', 350, 43.99, ['pack', '#2450A8', '#E8EDF6', 'ANTARCTICA'], { un: 12, s: 'packs', img: 'antarctica-350-pack12' }), // EX
   // Cervejas: unidades (prints)
   p('original-300-ret', 'Original 300ml | Apenas o Líquido', 'cerveja', 'Original', 300, 3.44, ['garrafinha', '#8F4310', '#F2D9A0', 'ORIGINAL'], { promo: [19, 3.04], ret: 1, s: 'recomendados retornaveis' }),
   p('michelob-350', 'Michelob Ultra Lager 350ml', 'cerveja zero-fit', 'Michelob Ultra', 350, 5.69, ['lata', '#E4E7EC', '#1D2F7A', 'ULTRA'], { promo: [17, 5.19], s: 'recomendados', img: 'michelob-350' }),
@@ -71,7 +71,7 @@ export const PRODUTOS = [
   p('corona-cero-330', 'Corona Cero Sunbrew 330ml', 'cerveja zero-fit', 'Corona', 330, 7.99, ['longneck', '#E9C846', '#3E86CC', 'CERO'], { promo: [10, 7.39], s: 'novidades', img: 'corona-cero-330' }),
   p('heineken-330', 'Heineken 330ml', 'cerveja', 'Heineken', 330, 7.75, ['longneck', '#157A3A', '#E9F3EA', 'HEINEKEN'], { de: 7.99, s: 'novidades', img: 'heineken-330' }),
   p('spaten-355', 'Spaten 355ml', 'cerveja', 'Spaten', 355, 6.49, ['longneck', '#2E7D3E', '#F1EEE2', 'SPATEN'], { promo: [10, 6], s: 'novidades recomendados', img: 'spaten-355' }),
-  p('michelob-330', 'Michelob Ultra Lager 330ml', 'cerveja zero-fit', 'Michelob Ultra', 330, 6.99, ['longneck', '#97521A', '#F4F5F8', 'ULTRA'], { promo: [10, 6.47], s: 'novidades' }),
+  p('michelob-330', 'Michelob Ultra Lager 330ml', 'cerveja zero-fit', 'Michelob Ultra', 330, 6.99, ['longneck', '#97521A', '#F4F5F8', 'ULTRA'], { promo: [10, 6.47], s: 'novidades', img: 'michelob-330' }),
   p('corona-330', 'Cerveja Corona Extra 330ml', 'cerveja', 'Corona', 330, 7.39, ['longneck', '#E3B62E', '#16356F', 'CORONA'], { promo: [10, 6.79], s: 'recomendados novidades', img: 'corona-330' }),
   p('skol-300-ret', 'Skol 300ml | Apenas o Líquido', 'cerveja', 'Skol', 300, 3.25, ['garrafinha', '#A8641A', '#F2C318', 'SKOL'], { promo: [21, 2.95], ret: 1, s: 'retornaveis' }),
   p('original-600-ret', 'Original 600ml | Apenas o Líquido', 'cerveja', 'Original', 600, 8.49, ['garrafa', '#8F4310', '#F2D9A0', 'ORIGINAL'], { ret: 1, s: 'retornaveis', img: 'original-600-ret' }),

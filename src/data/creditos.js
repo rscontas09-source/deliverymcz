@@ -1,5 +1,8 @@
 // Fotos do Open Food Facts (CC BY-SA 3.0): arquivo em public/img -> código de barras. Detalhes em public/img/CREDITOS.md
 export const CREDITOS = {
+  'antarctica-350-pack12': '7891991000796',
+  'michelob-330': '7891991299619',
+  'skol-350-pack12': '7891149200504',
   'spaten-355': '7891991305440',
   'beefeater-750': '5000299605042',
   'original-600-ret': '78905351',
