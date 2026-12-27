@@ -1,0 +1,3 @@
+[functions.create-payment]
+# O webhook do Mercado Pago chega sem JWT. A função valida o usuário por conta própria.
+verify_jwt = false

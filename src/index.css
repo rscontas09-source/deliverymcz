@@ -1,0 +1,27 @@
+@import '@fontsource-variable/roboto';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; background: #ECEEEC; }
+  body { @apply font-sans text-tinta antialiased; overscroll-behavior-y: none; }
+  button, input, select { font: inherit; }
+  :focus-visible { outline: 3px solid #1A66C2; outline-offset: 2px; }
+  input, select { font-size: 16px; }
+}
+@layer components {
+  .app { @apply relative mx-auto min-h-dvh max-w-[480px] bg-white sm:shadow-2xl; }
+  .rolagem { @apply flex overflow-x-auto; scrollbar-width: none; }
+  .rolagem::-webkit-scrollbar { display: none; }
+  .btn { @apply flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-marca px-6 text-base font-semibold text-tinta transition active:scale-[.98] disabled:bg-[#E5E5E5] disabled:text-[#767673]; }
+  .btn-borda { @apply flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full border border-tinta bg-white px-6 text-base font-semibold transition active:scale-[.98]; }
+  .campo { @apply h-12 w-full rounded-2xl border border-[#A5A8A5] bg-white px-4 text-tinta placeholder:text-[#8A8D8A]; }
+  .rotulo { @apply mb-1.5 block text-[15px] font-semibold; }
+  .faixa { @apply h-2.5 bg-[#F7F8F7]; }
+  .fixo { @apply fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2; padding-bottom: env(safe-area-inset-bottom); }
+  .cartao { @apply rounded-3xl border border-linha bg-white p-4; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "O Pastelão Bebidas 24hrs",
+  "short_name": "O Pastelão",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFC500",
+  "theme_color": "#FFC500",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icone-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
