@@ -85,7 +85,7 @@ export default function Entrada({ aoConcluir }) {
     </main>
   )
   return (
-    <main className="app flex flex-col overflow-hidden !bg-marca pb-6" style={{ paddingTop: 'max(20px, env(safe-area-inset-top))' }}>
+    <main className="app flex flex-col overflow-hidden !bg-marca" style={{ paddingTop: 'max(20px, env(safe-area-inset-top))', paddingBottom: 'calc(24px + var(--selo, 0px))' }}>
       <div className="relative flex justify-center px-4 py-3"><Ticket />
         <button aria-label="Pular cadastro" onClick={() => setPular(true)} className="absolute right-4 top-6 grid h-11 w-11 place-items-center rounded-full border-2 border-tinta"><Icone n="fechar" className="h-5 w-5" /></button></div>
       <div className="relative mt-3 space-y-3.5" aria-hidden="true">

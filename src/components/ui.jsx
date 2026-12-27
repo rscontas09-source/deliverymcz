@@ -50,7 +50,7 @@ export function Janela({ titulo, aoFechar, children, rodape, centro, semX }) {
   return (
     <div className={`fixed inset-0 z-50 flex animate-surge justify-center bg-black/50 ${centro ? 'items-center p-6' : 'items-end'}`}
       onClick={(e) => e.target === e.currentTarget && aoFechar?.()}>
-      <div ref={ref} role="dialog" aria-modal="true" aria-label={titulo} tabIndex={-1}
+      <div ref={ref} role="dialog" aria-modal="true" aria-label={titulo} tabIndex={-1} style={centro ? undefined : { paddingBottom: 'var(--selo, 0px)' }}
         className={`relative flex max-h-[88dvh] w-full flex-col bg-white outline-none ${centro ? 'max-w-[400px] rounded-3xl' : 'max-w-[480px] animate-sobe rounded-t-[28px]'}`}>
         {!centro && <span className="mx-auto mt-2.5 h-1 w-14 shrink-0 rounded-full bg-[#D9DBD9]" />}
         {!semX && (
