@@ -106,8 +106,8 @@ export const PRODUTOS = [
   p('smirnoff-ice-275', 'Smirnoff Ice 275ml', 'drinks', 'Smirnoff', 275, 8.99, ['longneck', '#E8EEF2', '#C8102E', 'ICE'], { promo: [6, 8.49], s: 'drinks', img: 'smirnoff-ice-275' }),
   p('brutal-fruit-275', 'Brutal Fruit Spritzer 275ml', 'drinks', 'Brutal Fruit', 275, 8.49, ['longneck', '#F29C92', '#FFFFFF', 'BRUTAL'], { s: 'drinks' }),
   // Chopp (EX)
-  p('chopp-brahma-30l', 'Chopp Brahma 30L + Chopeira Retornável', 'chopp', 'Brahma', 30000, 489, ['chopeira', '#B5121B', '#FFFFFF', '30L']),
-  p('chopp-brahma-50l', 'Chopp Brahma 50L + Chopeira Retornável', 'chopp', 'Brahma', 50000, 749, ['chopeira', '#B5121B', '#FFFFFF', '50L']),
+  p('chopp-brahma-30l', 'Chopp Brahma 30L + Chopeira Retornável', 'chopp', 'Brahma', 30000, 489, ['chopeira', '#B5121B', '#FFFFFF', '30L'], { img: 'chopp-brahma-30l' }),
+  p('chopp-brahma-50l', 'Chopp Brahma 50L + Chopeira Retornável', 'chopp', 'Brahma', 50000, 749, ['chopeira', '#B5121B', '#FFFFFF', '50L'], { img: 'chopp-brahma-50l' }),
   // Salgadinhos
   p('lays-70', 'Lays Clássica 70g', 'salgadinhos', 'Lays', null, 10.54, ['saco', '#F5C400', '#C8102E', 'BATATA'], { de: 11.09, s: 'snacks', up: 1, img: 'lays-70' }),
   p('doritos-120', 'Doritos Queijo Nacho 120g', 'salgadinhos', 'Doritos', null, 15.67, ['saco', '#A3161C', '#F28C1B', 'NACHO'], { de: 16.49, s: 'snacks', up: 1 }),

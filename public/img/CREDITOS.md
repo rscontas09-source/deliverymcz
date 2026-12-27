@@ -48,4 +48,4 @@ Em `combo-red-monster` as latas usam a mesma foto de `monster-473` (código 0708
 
 `brownie.webp`: usuário Ɱ, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG, CC BY-SA 3.0, fundo recortado.
 
-`carvao-3kg.webp` e `copo-300-50.webp`: imagens 3D próprias, ilustrativas.
+`carvao-3kg.webp`, `copo-300-50.webp`, `chopp-brahma-30l.webp` e `chopp-brahma-50l.webp`: imagens 3D próprias, ilustrativas.
