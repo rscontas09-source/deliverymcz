@@ -13,10 +13,12 @@ Para gerar a versão de demonstração (sem banco): `npx vite build --mode demo`
 
 ## Colocar no ar
 
+Loja publicada no Netlify: https://pastelaodelivery.netlify.app
+
 ### 1. Supabase
 1. **Já feito:** projeto `pastelao-bebidas` (São Paulo).
 2. **Já feito:** `supabase/schema.sql` aplicado e função `create-payment` instalada.
-3. **Authentication > URL Configuration**: em *Site URL* e *Redirect URLs*, ponha a URL do site (ex.: `https://SEU-USUARIO.github.io/SEU-REPO/`).
+3. **Authentication > URL Configuration**: em *Site URL* e *Redirect URLs*, ponha a URL do site: `https://pastelaodelivery.netlify.app/`.
 4. **Authentication > Emails > SMTP Settings**: configure um SMTP próprio (Resend, Brevo etc.). **Obrigatório para vender:** o e-mail padrão do Supabase só envia para membros do projeto e tem limite baixíssimo.
 5. Opcional: no template *Magic Link* (e *Confirm signup*), inclua `{{ .Token }}` para o cliente poder digitar o código.
 6. **Nunca desligue "Confirm email"**: o acesso de admin é decidido pelo e-mail confirmado.

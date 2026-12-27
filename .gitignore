@@ -6,3 +6,4 @@ supabase/.temp
 .DS_Store
 # prints de referência (contêm endereço/localização): não publicar
 referencias
+.netlify
