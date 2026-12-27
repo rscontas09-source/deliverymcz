@@ -250,6 +250,28 @@ end $$;
 drop trigger if exists ao_atualizar_pedido on public.pedidos;
 create trigger ao_atualizar_pedido before update on public.pedidos for each row execute function public.tocar_pedido();
 
+-- Aviso no Telegram (Edge Function avisar-pedido). Pedido online só avisa depois de pago.
+create extension if not exists pg_net;
+alter table public.pedidos add column if not exists avisado_em timestamptz;
+create or replace function public.avisar_pedido() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.status = 'novo' and new.avisado_em is null
+    and (new.pagamento in ('entrega_dinheiro','entrega_maquininha') or new.pagamento_status = 'aprovado')
+    and (tg_op = 'INSERT' or new.pagamento_status is distinct from old.pagamento_status) then
+    perform net.http_post(url := 'https://ynstytexabxcmtylsbrz.supabase.co/functions/v1/avisar-pedido',
+      body := jsonb_build_object('id', new.id), timeout_milliseconds := 15000);
+  end if;
+  return null;
+exception when others then
+  raise warning 'aviso do pedido falhou: %', sqlerrm; -- nunca impede a venda
+  return null;
+end $$;
+drop trigger if exists ao_avisar_pedido on public.pedidos;
+create trigger ao_avisar_pedido after insert or update of pagamento_status on public.pedidos
+  for each row execute function public.avisar_pedido();
+revoke execute on function public.avisar_pedido() from public, anon, authenticated;
+
 revoke execute on function public.criar_perfil() from public, anon, authenticated;
 revoke execute on function public.criar_pedido(jsonb), public.definir_socio(text, boolean),
   public.vendas_socio(timestamptz) from public, anon;

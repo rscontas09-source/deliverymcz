@@ -21,6 +21,13 @@ Para gerar a versão de demonstração (sem banco): `npx vite build --mode demo`
 5. Opcional: no template *Magic Link* (e *Confirm signup*), inclua `{{ .Token }}` para o cliente poder digitar o código.
 6. **Nunca desligue "Confirm email"**: o acesso de admin é decidido pelo e-mail confirmado.
 
+### Aviso de pedido no Telegram
+O banco chama a função `avisar-pedido` a cada pedido (o online, só depois de pago).
+1. No Telegram, abra o **@BotFather**, mande `/newbot` e guarde o token.
+2. Abra o seu bot e toque em **Iniciar** (sem isso ele não pode te escrever).
+3. Abra o **@userinfobot** para ver o seu *Id*.
+4. No Supabase, salve os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
+
 ### 2. Mercado Pago
 ```bash
 npx supabase login
