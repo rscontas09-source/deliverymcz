@@ -95,7 +95,7 @@ export function escutar(tabela, aoMudar) {
 export function aoMudarConta(cb) {
   if (demo) { cb(memoria.ler('demo:conta')); return () => {} }
   const { data } = sb.auth.onAuthStateChange((_e, s) =>
-    cb(s?.user ? { id: s.user.id, email: s.user.email ?? '' } : null))
+    cb(s?.user ? { id: s.user.id, email: emailReal(s.user.email) } : null))
   return () => data.subscription.unsubscribe()
 }
 export async function meuPapel(conta) {
@@ -107,19 +107,24 @@ export async function meuPapel(conta) {
   }
   return ok(await sb.rpc('meu_papel'))
 }
-// Cliente: só nome e telefone. A sessão anônima guarda os pedidos neste aparelho.
+// Quem compra sem cadastro tem um e-mail interno, que nunca aparece na tela
+const emailReal = (e) => (!e || e.endsWith('@cliente.invalid') ? '' : e)
+// Cliente: só nome e telefone. A sessão guarda os pedidos neste aparelho.
 export async function entrarCliente() {
   if (demo) {
     const conta = { id: 'demo:cliente', email: '' }
     memoria.gravar('demo:conta', conta)
     return conta
   }
-  const { data, error } = await sb.auth.signInAnonymously()
+  const falha = 'Não deu para enviar o pedido agora. Tente de novo em instantes.'
+  const { data, error } = await sb.functions.invoke('entrar-cliente', { method: 'POST' })
   if (error) {
     console.error(error)
-    throw new Error(error.status === 429 ? 'Muitos acessos agora. Aguarde um pouco e tente de novo.' : 'Não deu para enviar o pedido agora. Tente de novo em instantes.')
+    throw new Error((await error.context?.json?.().catch(() => null))?.erro ?? falha)
   }
-  return { id: data.user.id, email: '' }
+  const { data: s, error: e } = await sb.auth.setSession(data)
+  if (e) { console.error(e); throw new Error(falha) }
+  return { id: s.user.id, email: '' }
 }
 // Equipe (admin e sócio): devolve a conta (demo) ou null quando falta confirmar pelo e-mail
 export async function entrar(email) {

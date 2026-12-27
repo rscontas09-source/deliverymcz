@@ -334,3 +334,27 @@ drop policy if exists "pastelao admin arquivos" on storage.objects;
 create policy "pastelao admin arquivos" on storage.objects for all to authenticated
   using (bucket_id = 'pastelao-assets' and public.eh_admin())
   with check (bucket_id = 'pastelao-assets' and public.eh_admin());
+
+-- entrada sem cadastro (Edge Function entrar-cliente): 30 por origem e 500 no total por hora
+create table if not exists public.entradas (
+  id bigint generated always as identity primary key,
+  origem text not null,
+  criado_em timestamptz not null default now()
+);
+create index if not exists entradas_criado_em on public.entradas (criado_em);
+alter table public.entradas enable row level security;
+revoke all on public.entradas from anon, authenticated;
+
+create or replace function public.registrar_entrada(p_origem text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(hashtext('registrar_entrada'));
+  delete from public.entradas where criado_em < now() - interval '1 hour';
+  if (select count(*) >= 500 or count(*) filter (where origem = p_origem) >= 30 from public.entradas) then
+    return false;
+  end if;
+  insert into public.entradas (origem) values (p_origem);
+  return true;
+end $$;
+revoke execute on function public.registrar_entrada(text) from public, anon, authenticated;
+grant execute on function public.registrar_entrada(text) to service_role;

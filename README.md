@@ -19,7 +19,7 @@ Loja publicada no Netlify: https://pastelaodelivery.netlify.app
 1. **Já feito:** projeto `pastelao-bebidas` (São Paulo).
 2. **Já feito:** `supabase/schema.sql` aplicado e função `create-payment` instalada.
 3. **Authentication > URL Configuration**: em *Site URL* e *Redirect URLs*, ponha a URL do site: `https://pastelaodelivery.netlify.app/`.
-4. **Authentication > Sign In / Providers**: ligue **Allow anonymous sign-ins**. **Obrigatório para vender:** o cliente compra sem cadastro, só com nome, telefone e endereço.
+4. Publique a função **entrar-cliente** (`supabase functions deploy entrar-cliente --no-verify-jwt`). **Obrigatório para vender:** é ela que deixa o cliente comprar sem cadastro, só com nome, telefone e endereço. Não precisa ligar *Allow anonymous sign-ins*.
 5. O e-mail serve só para a equipe (admin e sócio). O envio padrão do Supabase só atende membros do projeto; para um sócio de fora, configure um SMTP próprio.
 6. **Nunca desligue "Confirm email"**: o acesso de admin é decidido pelo e-mail confirmado.
 
