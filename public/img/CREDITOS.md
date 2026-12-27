@@ -1,6 +1,6 @@
 # Créditos das fotos de produtos
 
-As 33 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org), enviadas por colaboradores do projeto.
+As 35 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org), enviadas por colaboradores do projeto.
 
 - Licença: **Creative Commons Atribuição-CompartilhaIgual 3.0 (CC BY-SA 3.0)**, https://creativecommons.org/licenses/by-sa/3.0/deed.pt
 - Alterações: fundo recortado, imagem centralizada, redimensionada e convertida para WebP. Em `agua-minalba-510`, `smirnoff-ice-275` e `guarana-zero-2l` o brilho/branco geral da foto também foi ajustado. Os rótulos não foram editados. As versões recortadas seguem a mesma licença.
@@ -41,7 +41,11 @@ As 33 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org)
 | Sal Grosso para Churrasco Cisne 1kg | `sal-grosso-1kg.webp` | 7896035210018 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/603/521/0018/1.jpg | https://world.openfoodfacts.org/product/7896035210018 |
 | Café Melitta Extraforte 250g | `cafe-250.webp` | 7891021006927 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/102/100/6927/1.jpg | https://world.openfoodfacts.org/product/7891021006927 |
 | Leite Integral Paulista 1L | `leite-1l.webp` | 7891025101604 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/102/510/1604/1.jpg | https://world.openfoodfacts.org/product/7891025101604 |
+| Doritos Queijo Nacho 75g | `doritos-75.webp` | 7892840822347 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/284/082/2347/1.jpg | https://world.openfoodfacts.org/product/7892840822347 |
+| Lays Clássica 70g | `lays-70.webp` | 7892840823375 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/284/082/3375/1.jpg | https://world.openfoodfacts.org/product/7892840823375 |
 
 Em `combo-red-monster` as latas usam a mesma foto de `monster-473` (código 0708470220156, CC BY-SA 3.0).
 
 `brownie.webp`: usuário Ɱ, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG, CC BY-SA 3.0, fundo recortado.
+
+`carvao-3kg.webp` e `copo-300-50.webp`: imagens 3D próprias, ilustrativas.

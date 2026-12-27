@@ -109,12 +109,12 @@ export const PRODUTOS = [
   p('chopp-brahma-30l', 'Chopp Brahma 30L + Chopeira Retornável', 'chopp', 'Brahma', 30000, 489, ['chopeira', '#B5121B', '#FFFFFF', '30L']),
   p('chopp-brahma-50l', 'Chopp Brahma 50L + Chopeira Retornável', 'chopp', 'Brahma', 50000, 749, ['chopeira', '#B5121B', '#FFFFFF', '50L']),
   // Salgadinhos
-  p('lays-70', 'Lays Clássica 70g', 'salgadinhos', 'Lays', null, 10.54, ['saco', '#F5C400', '#C8102E', 'BATATA'], { de: 11.09, s: 'snacks', up: 1 }),
+  p('lays-70', 'Lays Clássica 70g', 'salgadinhos', 'Lays', null, 10.54, ['saco', '#F5C400', '#C8102E', 'BATATA'], { de: 11.09, s: 'snacks', up: 1, img: 'lays-70' }),
   p('doritos-120', 'Doritos Queijo Nacho 120g', 'salgadinhos', 'Doritos', null, 15.67, ['saco', '#A3161C', '#F28C1B', 'NACHO'], { de: 16.49, s: 'snacks', up: 1 }),
-  p('doritos-75', 'Doritos Queijo Nacho 75g', 'salgadinhos', 'Doritos', null, 10.44, ['saco', '#A3161C', '#F28C1B', 'NACHO'], { de: 10.99, s: 'snacks' }),
+  p('doritos-75', 'Doritos Queijo Nacho 75g', 'salgadinhos', 'Doritos', null, 10.44, ['saco', '#A3161C', '#F28C1B', 'NACHO'], { de: 10.99, s: 'snacks', img: 'doritos-75' }),
   p('amendoim-japones', 'Amendoim Japonês Elma Chips 145g', 'salgadinhos', 'Elma Chips', null, 9.99, ['saco', '#D9A300', '#5A3A12', 'JAPONÊS'], { up: 1, img: 'amendoim-japones' }), // EX
   // Churrasco (EX)
-  p('carvao-3kg', 'Carvão Vegetal 3kg', 'churrasco', 'Carvão', null, 21.9, ['carvao', '#B48A5A', '#1D1D1B', 'CARVÃO']),
+  p('carvao-3kg', 'Carvão Vegetal 3kg', 'churrasco', 'Carvão', null, 21.9, ['carvao', '#B48A5A', '#1D1D1B', 'CARVÃO'], { img: 'carvao-3kg' }),
   p('espetinho-carne', 'Espetinho de Carne (5 unidades)', 'churrasco', 'Churrasco', null, 34.9, ['espeto', '#8A4B1E', '#5B2A12', '']),
   p('sal-grosso-1kg', 'Sal Grosso para Churrasco Cisne 1kg', 'churrasco mercadinho', 'Cisne', null, 5.49, ['saco', '#E9EEF1', '#2C7DB8', 'SAL'], { img: 'sal-grosso-1kg' }),
   // Águas e gelo. As duas primeiras nascem INDISPONÍVEIS (regra de estoque).
@@ -132,7 +132,7 @@ export const PRODUTOS = [
   p('kibon-napolitano', 'Sorvete Kibon Napolitano 1,5L', 'sorvetes', 'Kibon', null, 29.9, ['pote', '#E58CA5', '#F7E9CF', 'NAPOLIT.'], { img: 'kibon-napolitano' }),
   p('cafe-250', 'Café Melitta Extraforte 250g', 'mercadinho', 'Melitta', null, 16.9, ['caixa', '#7A1F16', '#F3D9A5', 'CAFÉ'], { img: 'cafe-250' }),
   p('leite-1l', 'Leite Integral Paulista 1L', 'mercadinho', 'Paulista', null, 6.49, ['caixa', '#2F7FE0', '#FFFFFF', 'LEITE'], { img: 'leite-1l' }),
-  p('copo-300-50', 'Copo Descartável 300ml (50 unidades)', 'conveniencia', 'Descartáveis', null, 8.99, ['copo', '#D8DEE2', '#FFFFFF', '']),
+  p('copo-300-50', 'Copo Descartável 300ml (50 unidades)', 'conveniencia', 'Descartáveis', null, 8.99, ['copo', '#D8DEE2', '#FFFFFF', ''], { img: 'copo-300-50' }),
   p('guardanapo', 'Guardanapo de Papel (50 folhas)', 'conveniencia mercadinho', 'Descartáveis', null, 3.99, ['caixa', '#EDEFF0', '#7FB2D9', 'PAPEL']),
 ]
 
