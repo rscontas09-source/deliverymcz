@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { confirmarCodigo, demo, entrar } from '../lib/backend.js'
 import { useLoja } from '../lib/loja.jsx'
-import { memoria } from '../lib/util.js'
-import { Arte, Foto, Logo } from './Arte.jsx'
+import { limpaTelefone, memoria } from '../lib/util.js'
+import { Foto, Logo } from './Arte.jsx'
 import { Icone, Janela } from './ui.jsx'
 
 const FILEIRAS = [
@@ -21,7 +21,27 @@ export function Ticket() {
   )
 }
 
-// Etapa única de login: e-mail -> (com Supabase) código ou link recebido por e-mail
+// Cliente: nome e telefone, sem senha nem código
+export function FormContato({ aoSalvar, botao = 'CONTINUAR' }) {
+  const { contato, setContato } = useLoja()
+  const [nome, setNome] = useState(contato.nome), [tel, setTel] = useState(contato.telefone), [erro, setErro] = useState('')
+  const salvar = (e) => {
+    e.preventDefault()
+    if (nome.trim().length < 2) return setErro('Informe seu nome')
+    if (!limpaTelefone(tel)) return setErro('Informe o telefone com DDD')
+    setContato({ nome: nome.trim(), telefone: tel.trim() }); aoSalvar?.()
+  }
+  return (
+    <form onSubmit={salvar} noValidate className="space-y-2.5">
+      <input aria-label="Seu nome" autoComplete="name" placeholder="Seu nome" className="campo h-14" value={nome} onChange={(e) => { setNome(e.target.value); setErro('') }} />
+      <input aria-label="Telefone com DDD" type="tel" autoComplete="tel" placeholder="Telefone com DDD" className="campo h-14" value={tel} onChange={(e) => { setTel(e.target.value); setErro('') }} />
+      {erro && <p role="alert" className="rounded-xl bg-white px-3 py-1.5 text-sm font-semibold text-[#B42318]">{erro}</p>}
+      <button className="btn-borda">{botao}</button>
+    </form>
+  )
+}
+
+// Login da equipe (admin e sócio): e-mail -> (com Supabase) código ou link recebido por e-mail
 export function FormLogin({ aoEntrar }) {
   const { setConta } = useLoja()
   const [email, setEmail] = useState('')
@@ -72,10 +92,8 @@ export function FormLogin({ aoEntrar }) {
 }
 
 export default function Entrada({ aoConcluir }) {
-  const { produtos, conta } = useLoja()
+  const { produtos } = useLoja()
   const [idade, setIdade] = useState(() => memoria.ler('maior18')) // null | true | false
-  const [pular, setPular] = useState(false)
-  useEffect(() => { if (conta && idade) aoConcluir() }, [conta, idade]) // eslint-disable-line
 
   if (idade === false) return (
     <main className="app flex flex-col items-center justify-center bg-marca px-8 text-center">
@@ -87,7 +105,7 @@ export default function Entrada({ aoConcluir }) {
   return (
     <main className="app flex flex-col overflow-hidden !bg-marca" style={{ paddingTop: 'max(20px, env(safe-area-inset-top))', paddingBottom: 'calc(24px + var(--selo, 0px))' }}>
       <div className="relative flex justify-center px-4 py-3"><Ticket />
-        <button aria-label="Pular cadastro" onClick={() => setPular(true)} className="absolute right-4 top-6 grid h-11 w-11 place-items-center rounded-full border-2 border-tinta"><Icone n="fechar" className="h-5 w-5" /></button></div>
+        <button aria-label="Pular cadastro" onClick={aoConcluir} className="absolute right-4 top-6 grid h-11 w-11 place-items-center rounded-full border-2 border-tinta"><Icone n="fechar" className="h-5 w-5" /></button></div>
       <div className="relative mt-3 space-y-3.5" aria-hidden="true">
         {FILEIRAS.map((ids, i) => {
           const l = ids.map((id) => produtos.find((p) => p.id === id)).filter(Boolean)
@@ -98,8 +116,10 @@ export default function Entrada({ aoConcluir }) {
         <div className="pointer-events-none absolute inset-x-0 -bottom-1 h-20 bg-gradient-to-t from-marca to-transparent" />
       </div>
       <div className="mt-auto px-4 pt-5 text-center">
-        <Logo className="h-36" /><h1 className="mb-3 mt-3 text-lg font-bold">Entre ou crie sua conta!</h1>
-        <FormLogin />
+        <Logo className="h-28" /><h1 className="mb-3 mt-3 text-lg font-bold">Bora pedir?</h1>
+        <button className="btn !bg-tinta !text-white" onClick={aoConcluir}>VER CARDÁPIO SEM CADASTRO</button>
+        <p className="mb-2 mt-4 text-sm font-semibold">Ou deixe seus dados prontos (opcional)</p>
+        <FormContato aoSalvar={aoConcluir} botao="SALVAR E ENTRAR" />
       </div>
       {idade === null && (
         <Janela titulo="Você tem 18 anos ou mais?" semX>
@@ -107,15 +127,6 @@ export default function Entrada({ aoConcluir }) {
           <h2 className="mb-5 mt-3 text-center text-xl font-bold">Você tem 18 anos ou mais?</h2>
           <button className="btn" onClick={() => { memoria.gravar('maior18', true); setIdade(true) }}>SIM</button>
           <button className="btn-borda mt-3" onClick={() => setIdade(false)}>NÃO</button>
-        </Janela>
-      )}
-      {pular && (
-        <Janela titulo="Tem certeza que quer pular?" centro semX aoFechar={() => setPular(false)}>
-          <div className="mx-auto mb-3 mt-6 grid h-24 w-24 place-items-center rounded-full bg-marca-claro"><Arte arte={['oferta', '#FFC500', '#1D1D1B', '%']} className="h-16" /></div>
-          <h2 className="text-center text-lg font-bold">Tem certeza que quer pular?</h2>
-          <p className="mb-5 mt-3 text-center text-[17px]">Você só terá acesso ao cupom de entrega grátis se tiver uma conta.</p>
-          <button className="btn" onClick={() => setPular(false)}>ENTRAR OU CADASTRAR</button>
-          <button className="mt-2 h-12 w-full font-bold text-laranja" onClick={aoConcluir}>Continuar sem cadastro</button>
         </Janela>
       )}
     </main>

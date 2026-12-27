@@ -5,7 +5,7 @@ import { listarPedidos, sair } from '../lib/backend.js'
 import { useLoja } from '../lib/loja.jsx'
 import { aguardaPagamento, brl, taxaEntrega } from '../lib/util.js'
 import { Arte } from './Arte.jsx'
-import { FormLogin } from './Entrada.jsx'
+import { FormContato, FormLogin } from './Entrada.jsx'
 import { Icone, Janela } from './ui.jsx'
 
 export function CardCategoria({ c, className = 'h-[122px]' }) {
@@ -67,25 +67,34 @@ export function ModalEndereco() {
 }
 
 export function ModalConta() {
-  const { conta, setConta, setModal, ir, cupom } = useLoja()
+  const { conta, setConta, setModal, ir, cupom, avisar } = useLoja()
   const [lista, setLista] = useState(null)
-  useEffect(() => { if (conta) listarPedidos({ usuario: conta.id }).then(setLista).catch(() => setLista([])) }, [conta])
-  if (!conta) return (
-    <Janela titulo="Entre ou crie sua conta" aoFechar={() => setModal(null)}>
-      {cupom && <p className="mb-4 flex items-center gap-2 rounded-2xl bg-marca-claro p-3 font-medium"><Icone n="cupom" />Entrega grátis na 1ª compra</p>}
-      <FormLogin aoEntrar={() => setModal(null)} />
-    </Janela>
-  )
+  useEffect(() => { if (conta) listarPedidos({ usuario: conta.id }).then(setLista).catch(() => setLista([])); else setLista([]) }, [conta])
+  const equipe = !!conta?.email
   return (
     <Janela titulo="Minha conta" aoFechar={() => setModal(null)}>
-      <p className="break-all text-tinta-2">{conta.email}</p>
+      {equipe ? <p className="break-all text-tinta-2">{conta.email}</p> : <>
+        {cupom && <p className="mb-4 flex items-center gap-2 rounded-2xl bg-marca-claro p-3 font-medium"><Icone n="cupom" />Entrega grátis na 1ª compra</p>}
+        <FormContato botao="SALVAR" aoSalvar={() => { setModal(null); avisar('Dados salvos') }} /></>}
       <h3 className="mb-2 mt-5 text-lg font-bold">Meus pedidos</h3>
       {lista === null ? <p className="text-tinta-3">Carregando…</p> : !lista.length ? <p className="text-tinta-3">Você ainda não fez nenhum pedido.</p> :
         <ul className="space-y-2">{lista.map((p) => (
           <li key={p.id}><button onClick={() => ir({ t: 'pedido', id: p.id })} className="flex w-full items-center justify-between rounded-2xl border border-linha p-3.5 text-left">
             <span><b>Pedido #{p.numero}</b><span className="block text-sm text-tinta-3">{new Date(p.criado_em).toLocaleDateString('pt-BR')} · {aguardaPagamento(p) ? 'Aguardando pagamento' : STATUS[p.status].nome}</span></span>
             <span className="flex items-center gap-1 font-semibold">{brl(p.total)}<Icone n="direita" className="h-5 w-5" /></span></button></li>))}</ul>}
-      <button className="btn-borda mt-6" onClick={async () => { await sair(); setConta(null); setModal(null) }}>Sair da conta</button>
+      {equipe ? <button className="btn-borda mt-6" onClick={async () => { await sair(); setConta(null); setModal(null) }}>Sair da conta</button> : <>
+        <p className="mt-3 text-sm text-tinta-3">Seus pedidos ficam guardados só neste aparelho.</p>
+        <button className="mt-3 h-11 w-full text-sm font-semibold underline" onClick={() => setModal('equipe')}>Sou da equipe da loja</button></>}
+    </Janela>
+  )
+}
+
+export function ModalEquipe() {
+  const { setModal } = useLoja()
+  return (
+    <Janela titulo="Acesso da equipe" aoFechar={() => setModal(null)}>
+      <p className="mb-4 text-tinta-2">Só para administrador e sócio. Entre com o e-mail liberado.</p>
+      <FormLogin aoEntrar={() => setModal(null)} />
     </Janela>
   )
 }

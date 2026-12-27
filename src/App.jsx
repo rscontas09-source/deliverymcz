@@ -3,7 +3,7 @@ import { demo } from './lib/backend.js'
 import { useLoja } from './lib/loja.jsx'
 import { brl, memoria } from './lib/util.js'
 import Entrada from './components/Entrada.jsx'
-import { ModalCategorias, ModalConta, ModalEndereco } from './components/Modais.jsx'
+import { ModalCategorias, ModalConta, ModalEquipe, ModalEndereco } from './components/Modais.jsx'
 import { Icone, Vazio } from './components/ui.jsx'
 import Home from './pages/Home.jsx'
 import Categoria from './pages/Categoria.jsx'
@@ -62,6 +62,7 @@ export default function App() {
       {modal === 'endereco' && <ModalEndereco />}
       {modal === 'categorias' && <ModalCategorias />}
       {modal === 'conta' && <ModalConta />}
+      {modal === 'equipe' && <ModalEquipe />}
       {aviso && <div key={aviso.k} role="status" className="pointer-events-none fixed bottom-24 left-1/2 z-[60] w-max max-w-[90vw] -translate-x-1/2 animate-surge rounded-2xl bg-tinta px-5 py-3 text-center text-[15px] font-medium text-white shadow-xl">{aviso.texto}</div>}
     </div>
   )

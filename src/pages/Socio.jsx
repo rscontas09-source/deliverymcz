@@ -51,7 +51,7 @@ export default function Socio() {
     const fim = escutar('pedidos', ler), t = setInterval(ler, 30000) // sócio não recebe os pedidos em tempo real (dados de cliente)
     return () => { fim(); clearInterval(t) }
   }, [pode, ler])
-  if (!pode) return <Vazio icone="cadeado" titulo="Área do sócio" texto={conta ? 'Peça ao administrador para liberar este e-mail.' : 'Entre com o e-mail liberado pelo administrador.'}><button className="btn" onClick={() => setModal('conta')}>{conta ? 'Trocar de conta' : 'Entrar'}</button></Vazio>
+  if (!pode) return <Vazio icone="cadeado" titulo="Área do sócio" texto={conta?.email ? 'Peça ao administrador para liberar este e-mail.' : 'Entre com o e-mail liberado pelo administrador.'}><button className="btn" onClick={() => setModal('equipe')}>{conta ? 'Entrar com e-mail' : 'Entrar com e-mail'}</button></Vazio>
   if (erro) return <Vazio titulo="Não deu para carregar as vendas" texto={erro}><button className="btn" onClick={ler}>Tentar de novo</button></Vazio>
   if (!lista) return <p className="p-8 text-center text-tinta-3">Carregando…</p>
   const hoje = lista.filter((v) => dia(v.criado_em) === dia()), t = soma(hoje)

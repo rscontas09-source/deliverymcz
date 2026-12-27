@@ -45,7 +45,7 @@ function Pagamento({ pedido, atualizar }) {
 }
 
 export default function Pedido({ id }) {
-  const { ir, conta, setModal } = useLoja()
+  const { ir, conta } = useLoja()
   const [p, setP] = useState(undefined)
   const atualizar = useCallback(() => buscarPedido(id).then(setP).catch(() => setP((x) => x ?? null)), [id])
   useEffect(() => {
@@ -56,7 +56,7 @@ export default function Pedido({ id }) {
     return () => { fim(); document.removeEventListener('visibilitychange', v) }
   }, [atualizar, conta])
   if (p === undefined) return <p className="p-10 text-center text-tinta-3">Carregando…</p>
-  if (!p) return <Vazio titulo="Pedido não encontrado" texto={conta ? '' : 'Entre na sua conta para ver o pedido.'}><button className="btn" onClick={() => (conta ? ir({ t: 'home' }) : setModal('conta'))}>{conta ? 'Ver cardápio' : 'Entrar'}</button></Vazio>
+  if (!p) return <Vazio titulo="Pedido não encontrado" texto="Ele só aparece no aparelho em que foi feito."><button className="btn" onClick={() => ir({ t: 'home' })}>Ver cardápio</button></Vazio>
 
   const espera = aguardaPagamento(p)
   const passos = [['novo', 'Pedido recebido'], ['em_preparo', 'Em preparo'], ['saiu_entrega', 'Saiu para entrega'], ['entregue', 'Entregue']]

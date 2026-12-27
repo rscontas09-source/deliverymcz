@@ -20,6 +20,11 @@ export const taxaEntrega = (entrega, bairro) =>
 // foto enviada pelo admin (https) ou arquivo do próprio site (public/img)
 export const urlImagem = (u) => (/^(https:\/\/|img\/[\w.-]+$)/.test(u ?? '') ? u : null)
 
+// telefone só com dígitos e DDD, sem o 55; null se não for válido
+export const limpaTelefone = (t) => {
+  const n = String(t).replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '')
+  return /^[1-9]\d{9,10}$/.test(n) ? n : null
+}
 export const memoria = {
   ler(k, padrao = null) {
     try { return JSON.parse(localStorage.getItem('pastelao:' + k)) ?? padrao } catch { return padrao }

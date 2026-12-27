@@ -186,8 +186,8 @@ export default function Admin() {
   const { papel, conta, setModal } = useLoja()
   const [aba, setAba] = useState('pedidos'), [cfg, setCfg] = useState(false)
   const modal = cfg && <ModalSupabase aoFechar={() => setCfg(false)} />
-  if (papel !== 'admin') return <><Vazio icone="cadeado" titulo="Área do administrador" texto={conta ? 'Esta conta não tem acesso ao painel.' : 'Entre com o e-mail do administrador.'}>
-    <button className="btn" onClick={() => setModal('conta')}>{conta ? 'Trocar de conta' : 'Entrar'}</button>
+  if (papel !== 'admin') return <><Vazio icone="cadeado" titulo="Área do administrador" texto={conta?.email ? 'Esta conta não tem acesso ao painel.' : 'Entre com o e-mail do administrador.'}>
+    <button className="btn" onClick={() => setModal('equipe')}>Entrar com e-mail</button>
     {/* sem isto, uma chave errada salva no aparelho trancaria o admin para fora */}
     {!api.configDoEnv && <button className="btn-borda" onClick={() => setCfg(true)}>Configuração Supabase</button>}</Vazio>{modal}</>
   return (

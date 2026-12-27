@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { AVISO_INDISPONIVEL, AVISO_PAGAMENTO, ENTREGAS, PAGAMENTOS } from '../config.js'
-import { criarPedido } from '../lib/backend.js'
+import { criarPedido, entrarCliente } from '../lib/backend.js'
 import { useLoja } from '../lib/loja.jsx'
-import { brl, cent, memoria, taxaEntrega, urlImagem } from '../lib/util.js'
+import { brl, cent, limpaTelefone, taxaEntrega, urlImagem } from '../lib/util.js'
 import { Arte, Foto } from '../components/Arte.jsx'
 import { CardProduto, Quantidade, Trilho } from '../components/Produto.jsx'
 import { Icone, Janela, Vazio } from '../components/ui.jsx'
@@ -23,7 +23,7 @@ function Opcao({ on, aoTocar, icone, titulo, sub, direita, turbo, parado }) {
 
 export default function Sacola() {
   const L = useLoja()
-  const { itens, produtos, sacola, mudarQtd, subtotal, qtdTotal, conta, cupom, bairro, endereco, setModal, ir, avisar, pagamentoOnline } = L
+  const { itens, produtos, sacola, mudarQtd, subtotal, qtdTotal, conta, cupom, bairro, endereco, setModal, ir, avisar, pagamentoOnline, contato, setContato } = L
   const extras = produtos.filter((p) => p.upsell && p.disponivel)
   const [upsell, setUpsell] = useState(() => !upsellVisto && qtdTotal > 0 && extras.length > 0)
   const [entrega, setEntrega] = useState('rapida')
@@ -32,48 +32,51 @@ export default function Sacola() {
   const [parcelas, setParcelas] = useState(1)
   const [semTroco, setSemTroco] = useState(false)
   const [troco, setTroco] = useState('')
-  const [contato, setContato] = useState(() => memoria.ler('contato', { nome: '', telefone: '' }))
   const [ocupado, setOcupado] = useState(false)
   const [erro, setErro] = useState('')
+  const [telUsado, setTelUsado] = useState(null) // telefone que já gastou o cupom da 1ª compra
 
   if (!itens.length) return <Vazio titulo="Sua sacola está vazia" texto="Bora escolher algo gelado?"><button className="btn" onClick={() => ir({ t: 'home' })}>Ver cardápio</button></Vazio>
 
   const sacooler = produtos.find((p) => p.id === 'sacooler' && p.disponivel)
   const taxa = taxaEntrega(entrega, bairro)
-  const desc = conta && cupom ? taxa : 0
+  const temCupom = cupom && !(telUsado && telUsado === limpaTelefone(contato.telefone))
+  const desc = temCupom ? taxa : 0
   const total = (cent(subtotal) + cent(taxa) - cent(desc)) / 100
   const valorTroco = Number(troco.replace(/\./g, '').replace(',', '.')) || 0
   const fecharUpsell = () => { upsellVisto = true; setUpsell(false) }
 
   async function finalizar() {
     setErro('')
-    if (!conta) return setModal('conta')
     if (itens.some((i) => !i.produto.disponivel)) return setErro('Remova os itens indisponíveis para continuar')
     if (!bairro || !endereco?.rua || !endereco?.numero) { avisar('Complete o endereço de entrega'); return setModal('endereco') }
     if (contato.nome.trim().length < 2) return setErro('Informe seu nome')
-    const tel = contato.telefone.replace(/\D/g, '')
-    if (tel.length < 10 || tel.length > 13) return setErro('Informe um WhatsApp com DDD')
+    const tel = limpaTelefone(contato.telefone)
+    if (!tel) return setErro('Informe o telefone com DDD')
     if (!pag) return setErro('Escolha a forma de pagamento')
     if (pag === 'entrega_dinheiro' && !semTroco && cent(valorTroco) < cent(total)) return setErro('Informe com quanto vai pagar ou marque que não precisa de troco')
     setOcupado(true)
     try {
-      memoria.gravar('contato', contato)
+      const quem = conta ?? await entrarCliente()
+      L.setConta(quem)
       const { bairro_id, ...e } = endereco
       const p = await criarPedido({
         itens: itens.map((i) => ({ produto_id: i.produto.id, quantidade: i.qtd })), entrega,
         bairro_id, endereco: { ...e, bairro: bairro.nome },
-        nome: contato.nome.trim(), telefone: tel, pagamento: pag, parcelas: pag === 'mp_cartao' ? parcelas : 1,
+        nome: contato.nome.trim(), telefone: tel, cupom: desc > 0, pagamento: pag, parcelas: pag === 'mp_cartao' ? parcelas : 1,
         troco_para: pag === 'entrega_dinheiro' && !semTroco ? valorTroco : null,
-      }, conta)
-      L.setSacola({}); L.verCupom(); upsellVisto = false
+      }, quem)
+      L.setSacola({}); L.verCupom(quem); upsellVisto = false
       ir({ t: 'pedido', id: p.id })
-    } catch (x) { setErro(x.message); L.recarregar() } finally { setOcupado(false) }
+    } catch (x) {
+      if (x.message === 'CUPOM_USADO') { setTelUsado(tel); setErro('Este telefone já usou o cupom da 1ª compra. Confira o novo total e toque de novo.') }
+      else { setErro(x.message); L.recarregar() }
+    } finally { setOcupado(false) }
   }
 
   return (
     <>
       <h1 className="sr-only">Sacola</h1>
-      {!conta && <button onClick={() => setModal('conta')} className="h-14 w-full border-b border-linha text-tinta-3"><b className="text-laranja">Entre</b> para finalizar a compra</button>}
       <section className="px-4 pt-4">
         <p className="flex h-11 items-center justify-center gap-2 rounded-2xl border border-[#D4EDF2] bg-[#E9F8FB] font-semibold text-[#0F6B80]"><Icone n="neve" className="h-5 w-5" />Suas bebidas já vão geladinhas!</p>
         <ul className="divide-y divide-linha">{itens.map(({ produto: p, qtd, unit, total }) => (
@@ -109,14 +112,15 @@ export default function Sacola() {
 
       <div className="faixa" />
       <section className="px-4 py-5"><Titulo>Seus dados</Titulo>
+        <p className="-mt-2 mb-3 text-sm text-tinta-2">Só para a entrega. Não precisa criar conta.</p>
         <label className="block"><span className="rotulo">Nome</span><input className="campo" autoComplete="name" value={contato.nome} onChange={(e) => { setContato({ ...contato, nome: e.target.value }); setErro('') }} /></label>
-        <label className="mt-3 block"><span className="rotulo">WhatsApp</span><input className="campo" type="tel" autoComplete="tel" placeholder="(82) 90000-0000" value={contato.telefone} onChange={(e) => { setContato({ ...contato, telefone: e.target.value }); setErro('') }} /></label>
+        <label className="mt-3 block"><span className="rotulo">Telefone</span><input className="campo" type="tel" autoComplete="tel" placeholder="(82) 90000-0000" value={contato.telefone} onChange={(e) => { setContato({ ...contato, telefone: e.target.value }); setErro('') }} /></label>
       </section>
       <div className="faixa" />
       <section className="px-4 py-5"><Titulo>Cupons</Titulo>
-        {!cupom ? <p className="text-tinta-3">Nenhum cupom disponível.</p> : <div className="flex items-center gap-3 rounded-3xl border border-dashed border-oferta bg-[#EFF8F3] p-4"><Icone n="cupom" className="h-7 w-7 text-oferta" />
-          <span className="flex-1 leading-snug"><b>Entrega grátis na 1ª compra</b><span className="block text-sm text-tinta-2">{!conta ? 'Entre com seu e-mail para ativar' : 'Cupom ativado'}</span></span>
-          {conta ? <Icone n="certo" className="h-6 w-6 text-oferta" /> : <button onClick={() => setModal('conta')} className="h-11 rounded-full bg-marca px-5 font-semibold">Ativar</button>}</div>}
+        {!temCupom ? <p className="text-tinta-3">Nenhum cupom disponível.</p> : <div className="flex items-center gap-3 rounded-3xl border border-dashed border-oferta bg-[#EFF8F3] p-4"><Icone n="cupom" className="h-7 w-7 text-oferta" />
+          <span className="flex-1 leading-snug"><b>Entrega grátis na 1ª compra</b><span className="block text-sm text-tinta-2">Cupom ativado</span></span>
+          <Icone n="certo" className="h-6 w-6 text-oferta" /></div>}
       </section>
 
       <div className="faixa" />
@@ -151,7 +155,7 @@ export default function Sacola() {
       </section>
       <div className="fixo border-t border-linha bg-white"><div className="px-4 py-3">
         {erro && <p role="alert" className="mb-2 text-center text-sm font-semibold text-[#B42318]">{erro}</p>}
-        <button className="btn !justify-between" disabled={ocupado || !qtdTotal} onClick={finalizar}><span>{ocupado ? 'Enviando…' : conta ? 'Fazer pedido' : 'Entrar e continuar'}</span><span>{brl(total)}</span></button></div></div>
+        <button className="btn !justify-between" disabled={ocupado || !qtdTotal} onClick={finalizar}><span>{ocupado ? 'Enviando…' : 'Fazer pedido'}</span><span>{brl(total)}</span></button></div></div>
 
       {upsell && <Janela titulo="Vai mais alguma coisinha?" aoFechar={fecharUpsell} rodape={<button className="btn-borda" onClick={fecharUpsell}>{extras.some((p) => sacola[p.id]) ? 'Continuar' : 'Agora não'}</button>}>
         <div className="grid grid-cols-2 gap-x-3 gap-y-5 min-[380px]:grid-cols-3">{extras.map((p) => <CardProduto key={p.id} produto={p} />)}</div></Janela>}

@@ -95,18 +95,33 @@ export function escutar(tabela, aoMudar) {
 export function aoMudarConta(cb) {
   if (demo) { cb(memoria.ler('demo:conta')); return () => {} }
   const { data } = sb.auth.onAuthStateChange((_e, s) =>
-    cb(s?.user ? { id: s.user.id, email: s.user.email } : null))
+    cb(s?.user ? { id: s.user.id, email: s.user.email ?? '' } : null))
   return () => data.subscription.unsubscribe()
 }
 export async function meuPapel(conta) {
   if (!conta) return 'cliente'
   if (demo) {
+    if (!conta.email) return 'cliente'
     if (await sha256(conta.email) === ADMIN_HASH) return 'admin'
     return memoria.ler('demo:socios', []).includes(conta.email) ? 'socio' : 'cliente'
   }
   return ok(await sb.rpc('meu_papel'))
 }
-// devolve a conta (demo) ou null quando falta confirmar pelo e-mail
+// Cliente: só nome e telefone. A sessão anônima guarda os pedidos neste aparelho.
+export async function entrarCliente() {
+  if (demo) {
+    const conta = { id: 'demo:cliente', email: '' }
+    memoria.gravar('demo:conta', conta)
+    return conta
+  }
+  const { data, error } = await sb.auth.signInAnonymously()
+  if (error) {
+    console.error(error)
+    throw new Error(error.status === 429 ? 'Muitos acessos agora. Aguarde um pouco e tente de novo.' : 'Não deu para enviar o pedido agora. Tente de novo em instantes.')
+  }
+  return { id: data.user.id, email: '' }
+}
+// Equipe (admin e sócio): devolve a conta (demo) ou null quando falta confirmar pelo e-mail
 export async function entrar(email) {
   if (demo) {
     const conta = { id: 'demo:' + email, email }

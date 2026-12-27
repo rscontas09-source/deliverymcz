@@ -15,9 +15,10 @@ export function LojaProvider({ children }) {
   const [papel, setPapel] = useState('cliente')
   const [cupom, setCupom] = useState(true)
   const [sacola, setSacola] = useState(() => memoria.ler('sacola', {}))
+  const [contato, setContato] = useState(() => memoria.ler('contato', { nome: '', telefone: '' }))
   const [endereco, setEndereco] = useState(() => memoria.ler('endereco'))
   const [tela, setTela] = useState(() => (retorno ? { t: 'pedido', id: retorno } : { t: 'home' }))
-  const [modal, setModal] = useState(null) // endereco | categorias | conta | login
+  const [modal, setModal] = useState(null) // endereco | categorias | conta | equipe
   const [aviso, setAviso] = useState(null)
 
   const avisar = useCallback((texto) => setAviso({ texto, k: Date.now() }), [])
@@ -58,7 +59,7 @@ export function LojaProvider({ children }) {
   }), [])
   // sem internet o Supabase demora a responder: não segura a tela de abertura
   useEffect(() => { const t = setTimeout(() => setContaPronta(true), 4000); return () => clearTimeout(t) }, [])
-  const verCupom = useCallback(() => api.cupomDisponivel(conta).then(setCupom).catch(() => setCupom(false)), [conta])
+  const verCupom = useCallback((quem = conta) => api.cupomDisponivel(quem).then(setCupom).catch(() => setCupom(false)), [conta])
   useEffect(() => {
     let vivo = true
     setPapel('cliente')
@@ -70,6 +71,7 @@ export function LojaProvider({ children }) {
 
   useEffect(() => memoria.gravar('sacola', sacola), [sacola])
   useEffect(() => memoria.gravar('endereco', endereco), [endereco])
+  useEffect(() => memoria.gravar('contato', contato), [contato])
 
   const porId = useMemo(() => Object.fromEntries(cat.produtos.map((p) => [p.id, p])), [cat.produtos])
   const ref = useRef(porId); ref.current = porId
@@ -90,7 +92,7 @@ export function LojaProvider({ children }) {
   const bairro = cat.bairros.find((b) => b.id === endereco?.bairro_id && b.ativo) ?? null
 
   const valor = {
-    ...cat, setCat, estado, recarregar, conta, setConta, contaPronta, papel, cupom, verCupom, sacola, setSacola, mudarQtd, itens,
+    ...cat, setCat, estado, recarregar, conta, setConta, contaPronta, papel, cupom, verCupom, contato, setContato, sacola, setSacola, mudarQtd, itens,
     subtotal, qtdTotal, endereco, setEndereco, bairro, tela, ir, voltar, modal, setModal, aviso, avisar,
   }
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>

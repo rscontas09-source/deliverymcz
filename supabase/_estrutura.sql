@@ -93,6 +93,7 @@ create table if not exists public.pedidos (
 );
 create index if not exists pedidos_criado_idx on public.pedidos (criado_em desc);
 create index if not exists pedidos_usuario_idx on public.pedidos (usuario_id);
+create index if not exists pedidos_telefone_idx on public.pedidos (telefone);
 
 create table if not exists public.pedido_itens (
   id bigint generated always as identity primary key,
@@ -141,7 +142,7 @@ language plpgsql security definer set search_path = '' as $$
 begin
   if not public.eh_admin() then raise exception 'Acesso negado'; end if;
   update public.perfis set papel = case when p_ativo then 'socio' else 'cliente' end
-   where email = lower(trim(p_email)) and papel <> 'admin';
+   where email = lower(trim(p_email)) and email <> '' and papel <> 'admin';
   if not found then raise exception 'Esse e-mail ainda não entrou no app'; end if;
 end $$;
 
@@ -174,13 +175,16 @@ declare
   v_pag text := p ->> 'pagamento';
   v_troco numeric(10,2) := nullif(p ->> 'troco_para', '')::numeric;
   v_linhas jsonb := '[]';
+  -- só dígitos, sem o 55 do Brasil
+  v_tel text := regexp_replace(regexp_replace(coalesce(p ->> 'telefone', ''), '\D', '', 'g'), '^55(?=\d{10,11}$)', '');
 begin
   if v_uid is null then raise exception 'Entre para finalizar a compra'; end if;
   -- evita que dois envios simultâneos usem o cupom duas vezes
   perform pg_advisory_xact_lock(hashtext(v_uid::text));
+  perform pg_advisory_xact_lock(hashtext('tel' || v_tel));
 
   if length(trim(coalesce(p ->> 'nome', ''))) < 2 then raise exception 'Informe seu nome'; end if;
-  if length(regexp_replace(coalesce(p ->> 'telefone', ''), '\D', '', 'g')) not between 10 and 13 then
+  if v_tel !~ '^[1-9]\d{9,10}$' then
     raise exception 'Informe um telefone com DDD'; end if;
   if v_entrega is null or v_entrega not in ('turbo','rapida') then raise exception 'Escolha a entrega'; end if;
   if v_pag in ('mp_pix','mp_cartao') and not exists (select 1 from public.ajustes where id = 'pagamento_online' and ativo) then
@@ -206,14 +210,23 @@ begin
   end loop;
   if jsonb_array_length(v_linhas) = 0 then raise exception 'Sua sacola está vazia'; end if;
 
-  if public.cupom_disponivel() then v_desc := v_taxa; end if;
+  -- cliente entra só com telefone, então o cupom vale por telefone e não só por aparelho
+  if public.cupom_disponivel() and not exists (select 1 from public.pedidos where telefone = v_tel and status <> 'cancelado'
+      and (pagamento not like 'mp_%' or pagamento_status in ('aprovado','estornado') or criado_em > now() - interval '40 minutes')) then
+    v_desc := v_taxa;
+  elsif (p ->> 'cupom')::boolean then
+    raise exception 'CUPOM_USADO'; -- o app mostra o novo total antes de o cliente confirmar
+  end if;
+  -- freio para trote: ninguém confirma o telefone por código
+  if (select count(*) from public.pedidos where telefone = v_tel and status = 'novo' and criado_em > now() - interval '1 hour') >= 5 then
+    raise exception 'Você já tem vários pedidos em aberto. Aguarde a loja confirmar.'; end if;
   if v_pag <> 'entrega_dinheiro' then v_troco := null; end if;
   if v_troco is not null and v_troco < v_sub + v_taxa - v_desc then
     raise exception 'O troco precisa ser para um valor maior que o total'; end if;
 
   insert into public.pedidos (usuario_id, nome, email, telefone, entrega, bairro_id, endereco, subtotal,
     taxa_entrega, desconto_entrega, total, cupom, pagamento, parcelas, troco_para)
-  values (v_uid, left(trim(p ->> 'nome'), 80), lower(auth.jwt() ->> 'email'), left(p ->> 'telefone', 20), v_entrega,
+  values (v_uid, left(trim(p ->> 'nome'), 80), lower(coalesce(auth.jwt() ->> 'email', '')), v_tel, v_entrega,
     p ->> 'bairro_id', p -> 'endereco',
     v_sub, v_taxa, v_desc, v_sub + v_taxa - v_desc,
     case when v_desc > 0 then 'ENTREGA_GRATIS_1A' end, v_pag,
@@ -249,28 +262,6 @@ begin
 end $$;
 drop trigger if exists ao_atualizar_pedido on public.pedidos;
 create trigger ao_atualizar_pedido before update on public.pedidos for each row execute function public.tocar_pedido();
-
--- Aviso no Telegram (Edge Function avisar-pedido). Pedido online só avisa depois de pago.
-create extension if not exists pg_net;
-alter table public.pedidos add column if not exists avisado_em timestamptz;
-create or replace function public.avisar_pedido() returns trigger
-language plpgsql security definer set search_path = '' as $$
-begin
-  if new.status = 'novo' and new.avisado_em is null
-    and (new.pagamento in ('entrega_dinheiro','entrega_maquininha') or new.pagamento_status = 'aprovado')
-    and (tg_op = 'INSERT' or new.pagamento_status is distinct from old.pagamento_status) then
-    perform net.http_post(url := 'https://ynstytexabxcmtylsbrz.supabase.co/functions/v1/avisar-pedido',
-      body := jsonb_build_object('id', new.id), timeout_milliseconds := 15000);
-  end if;
-  return null;
-exception when others then
-  raise warning 'aviso do pedido falhou: %', sqlerrm; -- nunca impede a venda
-  return null;
-end $$;
-drop trigger if exists ao_avisar_pedido on public.pedidos;
-create trigger ao_avisar_pedido after insert or update of pagamento_status on public.pedidos
-  for each row execute function public.avisar_pedido();
-revoke execute on function public.avisar_pedido() from public, anon, authenticated;
 
 revoke execute on function public.criar_perfil() from public, anon, authenticated;
 revoke execute on function public.criar_pedido(jsonb), public.definir_socio(text, boolean),

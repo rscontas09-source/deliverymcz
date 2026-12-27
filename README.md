@@ -19,16 +19,9 @@ Loja publicada no Netlify: https://pastelaodelivery.netlify.app
 1. **Já feito:** projeto `pastelao-bebidas` (São Paulo).
 2. **Já feito:** `supabase/schema.sql` aplicado e função `create-payment` instalada.
 3. **Authentication > URL Configuration**: em *Site URL* e *Redirect URLs*, ponha a URL do site: `https://pastelaodelivery.netlify.app/`.
-4. **Authentication > Emails > SMTP Settings**: configure um SMTP próprio (Resend, Brevo etc.). **Obrigatório para vender:** o e-mail padrão do Supabase só envia para membros do projeto e tem limite baixíssimo.
-5. Opcional: no template *Magic Link* (e *Confirm signup*), inclua `{{ .Token }}` para o cliente poder digitar o código.
+4. **Authentication > Sign In / Providers**: ligue **Allow anonymous sign-ins**. **Obrigatório para vender:** o cliente compra sem cadastro, só com nome, telefone e endereço.
+5. O e-mail serve só para a equipe (admin e sócio). O envio padrão do Supabase só atende membros do projeto; para um sócio de fora, configure um SMTP próprio.
 6. **Nunca desligue "Confirm email"**: o acesso de admin é decidido pelo e-mail confirmado.
-
-### Aviso de pedido no Telegram
-O banco chama a função `avisar-pedido` a cada pedido (o online, só depois de pago).
-1. No Telegram, abra o **@BotFather**, mande `/newbot` e guarde o token.
-2. Abra o seu bot e toque em **Iniciar** (sem isso ele não pode te escrever).
-3. Abra o **@userinfobot** para ver o seu *Id*.
-4. No Supabase, salve os secrets `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`.
 
 ### 2. Mercado Pago
 ```bash

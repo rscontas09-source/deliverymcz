@@ -9,9 +9,9 @@ import { Quantidade, Trilho } from '../components/Produto.jsx'
 import { Icone } from '../components/ui.jsx'
 
 export function Banner({ b, className = '' }) {
-  const { ir, setModal, conta } = useLoja()
+  const { ir } = useLoja()
   const url = urlImagem(b.imagem_url)
-  const tocar = () => (b.id === 'cupom' ? (conta ? ir({ t: 'sacola' }) : setModal('conta')) : b.categoria && ir({ t: 'categoria', id: b.categoria }))
+  const tocar = () => (b.id === 'cupom' ? ir({ t: 'sacola' }) : b.categoria && ir({ t: 'categoria', id: b.categoria }))
   return (
     <button onClick={tocar} style={{ background: b.cor }} className={`relative block w-full overflow-hidden rounded-3xl text-left ${b.formato === 'quadrado' ? 'aspect-square' : 'aspect-video'} ${className}`}>
       {url ? <img src={url} alt={b.titulo} className="h-full w-full object-cover" />
