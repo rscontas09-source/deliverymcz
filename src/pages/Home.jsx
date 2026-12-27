@@ -1,9 +1,9 @@
 import { CREDITOS } from '../data/creditos.js'
-import { CATEGORIAS, SECOES } from '../data/catalogo.js'
+import { SECOES } from '../data/catalogo.js'
 import { ENTREGAS } from '../config.js'
 import { useLoja } from '../lib/loja.jsx'
 import { brl, taxaEntrega, urlImagem } from '../lib/util.js'
-import { Arte, Logo } from '../components/Arte.jsx'
+import { Foto, FotosCategoria, Logo } from '../components/Arte.jsx'
 import { CardCategoria } from '../components/Modais.jsx'
 import { Quantidade, Trilho } from '../components/Produto.jsx'
 import { Icone } from '../components/ui.jsx'
@@ -33,28 +33,28 @@ function Promo({ b }) {
 }
 
 export default function Home() {
-  const { produtos, banners, estado, ir, setModal, bairro, cupom } = useLoja()
+  const { produtos, categorias, banners, estado, ir, setModal, bairro, cupom } = useLoja()
   // promoção de produto pausado some sozinha
-  const ativos = banners.filter((b) => b.ativo && (b.id !== 'cupom' || cupom) && (!b.produto_id || produtos.some((p) => p.id === b.produto_id && p.disponivel)))
+  const ativos = banners.filter((b) => b.ativo && (b.id !== 'cupom' || cupom) && (!b.produto_id || produtos.some((p) => p.id === b.produto_id && p.disponivel)) && (!b.categoria || categorias.some((c) => c.id === b.categoria)))
   const largos = ativos.filter((b) => b.formato !== 'quadrado'), quadrados = ativos.filter((b) => b.formato === 'quadrado')
   return (
     <>
       <div className="px-4 pt-1">
         <button onClick={() => ir({ t: 'busca' })} className="flex h-[52px] w-full items-center gap-3 rounded-full bg-fundo px-5 text-tinta-3"><Icone n="busca" />Busque por <span className="text-tinta">produtos</span></button>
         {bairro && <p className="mt-3 flex items-center gap-2 text-sm text-tinta-2"><Icone n="moto" className="h-5 w-5" /><span><b>{bairro.nome}</b>: entrega a partir de {brl(taxaEntrega('rapida', bairro))}, {ENTREGAS.rapida.prazo}</span></p>}
-        <div className="mt-3 grid grid-cols-2 gap-2.5">{CATEGORIAS.slice(0, 2).map((c) => <CardCategoria key={c.id} c={c} />)}</div>
+        <div className="mt-3 grid grid-cols-2 gap-2.5">{categorias.slice(0, 2).map((c) => <CardCategoria key={c.id} c={c} />)}</div>
       </div>
       <div className="rolagem mt-3 gap-2.5 px-4">
-        {CATEGORIAS.slice(2).map((c) => (
+        {categorias.slice(2).map((c) => (
           <button key={c.id} onClick={() => ir({ t: 'categoria', id: c.id })} className="w-[84px] shrink-0">
-            <span className="flex h-[76px] items-end justify-center overflow-hidden rounded-[20px] bg-fundo">{c.artes.map((a, i) => <Arte key={i} arte={a} className={`-mb-2 h-[72px] w-[72px] shrink-0 ${i ? '-ml-11' : ''}`} />)}</span>
+            <span className="flex h-[76px] items-center justify-center overflow-hidden rounded-[20px] bg-fundo"><FotosCategoria c={c} className="h-[64px] w-[50px]" junta="-ml-3" /></span>
             <span className="mt-1.5 block text-[13px] font-semibold leading-tight">{c.nome}</span>
           </button>))}
       </div>
       {/* atalhos que grudam no topo ao rolar */}
       <div className="rolagem sticky top-[116px] z-30 mt-3 gap-2 bg-white px-4 py-2">
         <button onClick={() => setModal('categorias')} className="flex h-11 shrink-0 items-center gap-2 rounded-2xl border border-linha bg-white px-3.5 text-[15px] font-medium shadow-chip"><Icone n="grade" className="h-5 w-5" />Categorias</button>
-        {CATEGORIAS.slice(0, 6).map((c) => <button key={c.id} onClick={() => ir({ t: 'categoria', id: c.id })} className="flex h-11 shrink-0 items-center gap-1 rounded-2xl border border-linha bg-white pl-1.5 pr-3.5 text-[15px] shadow-chip"><Arte arte={c.artes[0]} className="h-8 w-8" />{c.nome}</button>)}
+        {categorias.slice(0, 6).map((c) => <button key={c.id} onClick={() => ir({ t: 'categoria', id: c.id })} className="flex h-11 shrink-0 items-center gap-1 rounded-2xl border border-linha bg-white pl-1.5 pr-3.5 text-[15px] shadow-chip">{c.fotos[0] && <Foto produto={c.fotos[0]} className="h-8 w-8" />}{c.nome}</button>)}
       </div>
       {largos.length > 0 && <div className="rolagem mt-2 snap-x snap-mandatory gap-3 px-4">{largos.map((b) => <Banner key={b.id} b={b} className={`shrink-0 snap-center ${largos.length > 1 ? '!w-[92%]' : ''}`} />)}</div>}
       {quadrados.length > 0 && <section className="mt-6"><h2 className="mb-2.5 px-4 text-[21px] font-semibold text-tinta-2">Promoções do Pastelão</h2><div className="rolagem snap-x snap-mandatory gap-3 px-4 pb-1">{quadrados.map((b) => <Promo key={b.id} b={b} />)}</div></section>}

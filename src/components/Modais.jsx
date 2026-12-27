@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { CATEGORIAS } from '../data/catalogo.js'
 import { ENTREGAS, STATUS } from '../config.js'
 import { listarPedidos, sair } from '../lib/backend.js'
 import { useLoja } from '../lib/loja.jsx'
 import { aguardaPagamento, brl, taxaEntrega } from '../lib/util.js'
-import { Arte } from './Arte.jsx'
+import { FotosCategoria } from './Arte.jsx'
 import { FormContato, FormLogin } from './Entrada.jsx'
 import { Icone, Janela } from './ui.jsx'
 
@@ -13,16 +12,16 @@ export function CardCategoria({ c, className = 'h-[122px]' }) {
   return (
     <button onClick={() => ir({ t: 'categoria', id: c.id })} className={`relative overflow-hidden rounded-[22px] bg-fundo text-left transition active:scale-[.98] ${className}`}>
       <span className="absolute left-4 top-3.5 z-10 text-[15px] font-semibold text-tinta">{c.nome}</span>
-      <span className="absolute -bottom-3 right-2 flex">{c.artes.map((a, i) => <Arte key={i} arte={a} className={`h-[92px] w-[92px] ${i ? '-ml-11' : ''}`} />)}</span>
+      <span className="absolute bottom-1.5 right-2.5 flex"><FotosCategoria c={c} className="h-[88px] w-[70px]" junta="-ml-3" /></span>
     </button>
   )
 }
 
 export function ModalCategorias() {
-  const { setModal } = useLoja()
+  const { setModal, categorias } = useLoja()
   return (
     <Janela titulo="Categorias" aoFechar={() => setModal(null)}>
-      <div className="grid grid-cols-2 gap-3">{CATEGORIAS.map((c) => <CardCategoria key={c.id} c={c} />)}</div>
+      <div className="grid grid-cols-2 gap-3">{categorias.map((c) => <CardCategoria key={c.id} c={c} />)}</div>
     </Janela>
   )
 }

@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx'
 import Categoria from './pages/Categoria.jsx'
 import Sacola from './pages/Sacola.jsx'
 import Pedido from './pages/Pedido.jsx'
+const Chat = lazy(() => import('./components/Chat.jsx'))
 const Admin = lazy(() => import('./pages/Admin.jsx'))
 const Socio = lazy(() => import('./pages/Socio.jsx'))
 
@@ -38,7 +39,7 @@ function Topo() {
 }
 
 export default function App() {
-  const { tela, ir, modal, estado, recarregar, aviso, qtdTotal, subtotal, contaPronta } = useLoja()
+  const { tela, ir, modal, setModal, estado, recarregar, aviso, qtdTotal, subtotal, contaPronta } = useLoja()
   const [entrou, setEntrou] = useState(() => !!memoria.ler('maior18') && (memoria.ler('entrou') || tela.t === 'pedido'))
   if (!contaPronta) return <div className="app !bg-marca" />
   if (!entrou) return <Entrada aoConcluir={() => { memoria.gravar('entrou', true); setEntrou(true) }} />
@@ -59,6 +60,8 @@ export default function App() {
           <span className="flex h-[60px] items-center justify-between px-6 font-bold"><span>VER SACOLA ({qtdTotal})</span><span>{brl(subtotal)}</span></span>
         </button>
       )}
+      {loja && <button onClick={() => setModal('chat')} aria-label="Ajuda" className={`fixed left-4 z-30 flex h-12 items-center gap-1.5 rounded-full bg-tinta px-4 font-semibold text-white shadow-xl min-[480px]:left-[calc(50%-224px)] ${qtdTotal ? 'acima-sacola' : 'acima-selo'}`}><Icone n="chat" className="h-5 w-5" />Ajuda</button>}
+      {modal === 'chat' && <Suspense fallback={null}><Chat aoFechar={() => setModal(null)} /></Suspense>}
       {modal === 'endereco' && <ModalEndereco />}
       {modal === 'categorias' && <ModalCategorias />}
       {modal === 'conta' && <ModalConta />}

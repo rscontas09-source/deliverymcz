@@ -22,6 +22,8 @@
   .rotulo { @apply mb-1.5 block text-[15px] font-semibold; }
   .faixa { @apply h-2.5 bg-[#F7F8F7]; }
   .fixo { @apply fixed bottom-0 left-1/2 z-30 w-full max-w-[480px] -translate-x-1/2; padding-bottom: max(env(safe-area-inset-bottom), var(--selo, 0px)); }
+  .acima-selo { bottom: calc(16px + max(env(safe-area-inset-bottom), 0px)); }
+  .acima-sacola { bottom: calc(76px + max(env(safe-area-inset-bottom), var(--selo, 0px))); }
   .cartao { @apply rounded-3xl border border-linha bg-white p-4; }
 }
 @media (prefers-reduced-motion: reduce) {

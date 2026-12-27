@@ -149,3 +149,8 @@ export function Foto({ produto, className = '' }) {
     ? <img src={url} alt="" loading="lazy" className={`rounded-xl object-contain mix-blend-multiply ${className}`} onError={() => setFalhou(url)} />
     : <Arte arte={produto.arte} className={className} />
 }
+
+// fotos reais dos produtos representam a categoria; o desenho é só reserva
+export const FotosCategoria = ({ c, className = '', junta = '-ml-6' }) => (c.fotos.length
+  ? c.fotos.map((p, i) => <Foto key={p.id} produto={p} className={`${className} ${i ? junta : ''}`} />)
+  : <Arte arte={c.artes[0]} className={className} />)

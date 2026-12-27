@@ -129,7 +129,7 @@ function EditarProduto({ p, aoFechar }) {
 }
 
 function Estoque() {
-  const { produtos, setCat, avisar } = useLoja()
+  const { todos: produtos, setCat, avisar } = useLoja()
   const [q, setQ] = useState(''), [edita, setEdita] = useState(null), [ocupado, setOcupado] = useState(null)
   const alterna = async (p, disponivel) => {
     setOcupado(p.id)
@@ -138,7 +138,7 @@ function Estoque() {
   const linha = (p) => (
     <li key={p.id} className="flex items-center gap-3 py-2.5"><button onClick={() => setEdita(p)} className="flex min-w-0 flex-1 items-center gap-3 text-left"><span className="h-14 w-14 shrink-0 rounded-2xl bg-fundo p-1.5"><Foto produto={p} className="h-full w-full" /></span>
       <span className="min-w-0 leading-snug"><span className="line-clamp-2 text-[15px]">{p.nome}</span><b className="text-sm">{brl(p.preco)}</b> <span className="text-sm text-laranja underline">Editar</span></span></button>
-      <span className="flex flex-col items-center"><Chave ligado={p.disponivel} ocupado={ocupado === p.id} rotulo={`${p.nome} disponível`} aoMudar={(v) => alterna(p, v)} /><span className={`mt-0.5 text-[12px] font-semibold ${p.disponivel ? 'text-oferta' : 'text-laranja'}`}>{p.disponivel ? 'À venda' : 'Pausado'}</span></span></li>)
+      <span className="flex flex-col items-center">{!urlImagem(p.imagem_url) && <span className="mb-1 rounded-full bg-[#FDECEA] px-2 text-[12px] font-semibold text-[#B42318]">Sem foto: oculto</span>}<Chave ligado={p.disponivel} ocupado={ocupado === p.id} rotulo={`${p.nome} disponível`} aoMudar={(v) => alterna(p, v)} /><span className={`mt-0.5 text-[12px] font-semibold ${p.disponivel ? 'text-oferta' : 'text-laranja'}`}>{p.disponivel ? 'À venda' : 'Pausado'}</span></span></li>)
   const aguas = produtos.filter((p) => p.id.startsWith('agua-'))
   const resto = produtos.filter((p) => !p.id.startsWith('agua-') && sem(`${p.nome} ${p.marca}`).includes(sem(q)))
   return (

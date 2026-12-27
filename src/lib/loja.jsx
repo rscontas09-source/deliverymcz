@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import * as api from './backend.js'
-import { cent, memoria, unitario } from './util.js'
+import { CATEGORIAS } from '../data/catalogo.js'
+import { cent, desconto, memoria, unitario, urlImagem } from './util.js'
 
 const Ctx = createContext(null)
 export const useLoja = () => useContext(Ctx)
@@ -73,7 +74,13 @@ export function LojaProvider({ children }) {
   useEffect(() => memoria.gravar('endereco', endereco), [endereco])
   useEffect(() => memoria.gravar('contato', contato), [contato])
 
-  const porId = useMemo(() => Object.fromEntries(cat.produtos.map((p) => [p.id, p])), [cat.produtos])
+  // sem foto não aparece para o cliente; o Admin continua vendo tudo em cat.produtos
+  const produtos = useMemo(() => cat.produtos.filter((p) => urlImagem(p.imagem_url)), [cat.produtos])
+  const categorias = useMemo(() => CATEGORIAS.map((c) => {
+    const l = produtos.filter((p) => p.categorias.includes(c.id) || (c.id === 'ofertas' && desconto(p) > 0))
+    return { ...c, total: l.length, fotos: l.filter((p) => p.disponivel).slice(0, 2) }
+  }).filter((c) => c.total), [produtos])
+  const porId = useMemo(() => Object.fromEntries(produtos.map((p) => [p.id, p])), [produtos])
   const ref = useRef(porId); ref.current = porId
   const mudarQtd = useCallback((id, qtd) => setSacola((s) => {
     const n = { ...s }
@@ -92,7 +99,7 @@ export function LojaProvider({ children }) {
   const bairro = cat.bairros.find((b) => b.id === endereco?.bairro_id && b.ativo) ?? null
 
   const valor = {
-    ...cat, setCat, estado, recarregar, conta, setConta, contaPronta, papel, cupom, verCupom, contato, setContato, sacola, setSacola, mudarQtd, itens,
+    ...cat, produtos, todos: cat.produtos, categorias, setCat, estado, recarregar, conta, setConta, contaPronta, papel, cupom, verCupom, contato, setContato, sacola, setSacola, mudarQtd, itens,
     subtotal, qtdTotal, endereco, setEndereco, bairro, tela, ir, voltar, modal, setModal, aviso, avisar,
   }
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>

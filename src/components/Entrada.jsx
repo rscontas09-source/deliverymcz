@@ -5,11 +5,6 @@ import { limpaTelefone, memoria } from '../lib/util.js'
 import { Foto, Logo } from './Arte.jsx'
 import { Icone, Janela } from './ui.jsx'
 
-const FILEIRAS = [
-  ['spaten-355', 'beats-senses-269', 'brutal-fruit-275', 'guarana-zero-2l', 'heineken-330', 'redbull-250'],
-  ['gelo-3kg', 'combo-red-monster', 'sacooler', 'bis-100', 'pepsi-black-2l', 'brahma-350-pack12', 'doritos-120'],
-  ['chivas-12-750', 'absolut-1l', 'reservado-cab-750', 'amendoim-japones', 'kibon-flocos', 'corona-330'],
-]
 
 export function Ticket() {
   return (
@@ -107,8 +102,8 @@ export default function Entrada({ aoConcluir }) {
       <div className="relative flex justify-center px-4 py-3"><Ticket />
         <button aria-label="Pular cadastro" onClick={aoConcluir} className="absolute right-4 top-6 grid h-11 w-11 place-items-center rounded-full border-2 border-tinta"><Icone n="fechar" className="h-5 w-5" /></button></div>
       <div className="relative mt-3 space-y-3.5" aria-hidden="true">
-        {FILEIRAS.map((ids, i) => {
-          const l = ids.map((id) => produtos.find((p) => p.id === id)).filter(Boolean)
+        {[0, 1, 2].map((i) => {
+          const l = produtos.filter((p, j) => p.disponivel && j % 3 === i).slice(0, 10)
           return <div key={i} className="flex w-max animate-desliza" style={{ animationDuration: `${44 + i * 8}s`, animationDirection: i % 2 ? 'reverse' : 'normal' }}>
             {[...l, ...l].map((p, j) => <div key={j} className="mr-3.5 h-[104px] w-[104px] rounded-[22px] bg-white p-3"><Foto produto={p} className="h-full w-full" /></div>)}</div>
         })}

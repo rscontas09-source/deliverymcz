@@ -19,6 +19,7 @@ const D = {
   maquina: 'M7 3h10v18H7zM10 6h4v4h-4zM10 14h.01M14 14h.01M10 17.500h.01M14 17.500h.01',
   pix: 'M12 3l9 9-9 9-9-9zM8 8l4 4 4-4M8 16l4-4 4 4', cupom: 'M4 7h16v3.500a1.5 1.5 0 0 0 0 3V17H4v-3.500a1.5 1.5 0 0 0 0-3zM14 7v10',
   raio: 'M13 2 5 13h6l-1 9 9-12h-6z', certo: 'M5 13l4 4L19 7', sacola: 'M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2',
+  chat: 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5',
   som: 'M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6',
 }
 export function Icone({ n, className = 'h-6 w-6', cheio }) {
