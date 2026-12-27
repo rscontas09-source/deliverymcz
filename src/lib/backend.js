@@ -136,8 +136,18 @@ export async function entrar(email) {
   ok(await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } }))
   return null
 }
-export async function confirmarCodigo(email, token) {
-  ok(await sb.auth.verifyOtp({ email, token, type: 'email' }))
+// Aceita o código, o link do e-mail ou o endereço da página aberta por ele.
+// Assim a equipe entra mesmo sem a URL do site configurada no painel do Supabase.
+export async function confirmarAcesso(email, texto) {
+  let t = texto.trim()
+  if (/^\d{6,8}$/.test(t)) return void ok(await sb.auth.verifyOtp({ email, token: t, type: 'email' }))
+  if (/%3Ftoken|%26type/i.test(t)) try { t = decodeURIComponent(t) } catch { /* segue como veio */ }
+  const pega = (n) => t.match(new RegExp(`[?&#]${n}=([^&#\\s]+)`))?.[1]
+  const access_token = pega('access_token'), refresh_token = pega('refresh_token')
+  if (access_token && refresh_token) return void ok(await sb.auth.setSession({ access_token, refresh_token }))
+  const token_hash = pega('token_hash') ?? pega('token')
+  if (!token_hash) throw new Error('LINK_INVALIDO')
+  ok(await sb.auth.verifyOtp({ token_hash, type: pega('type') ?? 'email' }))
 }
 export async function sair() {
   if (demo) return memoria.gravar('demo:conta', null)

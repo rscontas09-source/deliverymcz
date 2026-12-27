@@ -127,7 +127,7 @@ export const PRODUTOS = [
   p('bis-100', 'Bis Lacta ao Leite 100g', 'chocolates', 'Lacta', null, 8.49, ['barra', '#1D3F94', '#FFFFFF', 'BIS'], { s: 'snacks', up: 1, img: 'bis-100' }), // EX
   // Sobremesas, sorvetes, mercadinho, conveniência (EX)
   p('pudim', 'Pudim de Leite Individual 120g', 'sobremesas', 'Casa', null, 9.9, ['doce', '#F3C46B', '#8A3B12', '']),
-  p('brownie', 'Brownie de Chocolate 80g', 'sobremesas chocolates', 'Casa', null, 8.9, ['doce', '#5B2A12', '#2E1408', '']),
+  p('brownie', 'Brownie de Chocolate 80g', 'sobremesas chocolates', 'Casa', null, 8.9, ['doce', '#5B2A12', '#2E1408', ''], { img: 'brownie' }),
   p('kibon-flocos', 'Sorvete Kibon Flocos 1,5L', 'sorvetes', 'Kibon', null, 29.9, ['pote', '#C8202B', '#F7E9CF', 'FLOCOS'], { img: 'kibon-flocos' }),
   p('kibon-napolitano', 'Sorvete Kibon Napolitano 1,5L', 'sorvetes', 'Kibon', null, 29.9, ['pote', '#E58CA5', '#F7E9CF', 'NAPOLIT.'], { img: 'kibon-napolitano' }),
   p('cafe-250', 'Café Melitta Extraforte 250g', 'mercadinho', 'Melitta', null, 16.9, ['caixa', '#7A1F16', '#F3D9A5', 'CAFÉ'], { img: 'cafe-250' }),

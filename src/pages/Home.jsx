@@ -71,7 +71,8 @@ export default function Home() {
       <p className="mt-4 px-6 text-center text-[13px] text-tinta-3">Beba com moderação. Venda proibida para menores de 18 anos.<br />Imagens ilustrativas.</p>
       <details className="mx-6 mt-2 text-center text-[13px] text-tinta-3"><summary className="cursor-pointer py-2 underline">Créditos das fotos</summary>
         <p>Fotos destes produtos: colaboradores do <a className="underline" href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>, licença <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/deed.pt" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>, com fundo recortado.</p>
-        <ul className="mt-2">{produtos.filter((p) => CREDITOS[p.id] && p.imagem_url === `img/${p.id}.webp`).map((p) => <li key={p.id}><a className="inline-block py-1 underline" href={`https://world.openfoodfacts.org/product/${CREDITOS[p.id]}`} target="_blank" rel="noreferrer">{p.nome}</a></li>)}</ul></details>
+        <ul className="mt-2">{produtos.filter((p) => CREDITOS[p.id] && p.imagem_url === `img/${p.id}.webp`).map((p) => <li key={p.id}><a className="inline-block py-1 underline" href={`https://world.openfoodfacts.org/product/${CREDITOS[p.id]}`} target="_blank" rel="noreferrer">{p.nome}</a></li>)}</ul>
+        <p className="mt-2">Brownie: <a className="underline" href="https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG" target="_blank" rel="noreferrer">usuário Ɱ, Wikimedia Commons</a>, CC BY-SA 3.0, com fundo recortado.</p></details>
     </>
   )
 }

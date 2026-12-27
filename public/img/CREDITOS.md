@@ -43,3 +43,5 @@ As 33 fotos abaixo vêm do **Open Food Facts** (https://world.openfoodfacts.org)
 | Leite Integral Paulista 1L | `leite-1l.webp` | 7891025101604 | https://openfoodfacts-images.s3.eu-west-3.amazonaws.com/data/789/102/510/1604/1.jpg | https://world.openfoodfacts.org/product/7891025101604 |
 
 Em `combo-red-monster` as latas usam a mesma foto de `monster-473` (código 0708470220156, CC BY-SA 3.0).
+
+`brownie.webp`: usuário Ɱ, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG, CC BY-SA 3.0, fundo recortado.

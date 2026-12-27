@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { confirmarCodigo, demo, entrar } from '../lib/backend.js'
+import { confirmarAcesso, demo, entrar } from '../lib/backend.js'
 import { useLoja } from '../lib/loja.jsx'
 import { limpaTelefone, memoria } from '../lib/util.js'
 import { Foto, Logo } from './Arte.jsx'
@@ -52,14 +52,15 @@ export function FormLogin({ aoEntrar }) {
     setErro(''); setOcupado(true)
     const m = email.trim().toLowerCase()
     try {
-      if (enviado) { await confirmarCodigo(m, codigo.trim()); aoEntrar?.() }
+      if (enviado) { await confirmarAcesso(m, codigo); aoEntrar?.() }
       else {
         const conta = await entrar(m)
         if (conta) { setConta(conta); aoEntrar?.() } else setEnviado(true)
       }
     } catch (x) {
       setErro(/rate|seconds/i.test(x.message) ? 'Muitas tentativas. Aguarde um minuto e tente de novo.'
-        : enviado ? 'Código inválido ou vencido' : 'Não deu para enviar o e-mail. Tente de novo.')
+        : x.message === 'LINK_INVALIDO' ? 'Isso não é o link do e-mail. Copie o endereço inteiro.'
+        : enviado ? 'Link vencido ou já usado. Peça outro e-mail.' : 'Não deu para enviar o e-mail. Tente de novo.')
       console.error(x)
     } finally { setOcupado(false) }
   }
@@ -71,16 +72,18 @@ export function FormLogin({ aoEntrar }) {
         <input id="email" type="email" inputMode="email" autoComplete="email" placeholder="E-mail" value={email} aria-invalid={!!erro}
           onChange={(e) => { setEmail(e.target.value); setErro('') }} className={`campo h-14 ${erro ? '!border-[#B42318]' : ''}`} />
       </> : <>
-        <p className="mb-3 text-center">Enviamos um e-mail para <b className="break-all">{email}</b>. Toque no link ou digite o código.</p>
-        <label className="sr-only" htmlFor="codigo">Código</label>
-        <input id="codigo" inputMode="numeric" autoComplete="one-time-code" placeholder="Código" value={codigo}
-          onChange={(e) => { setCodigo(e.target.value.replace(/\D/g, '')); setErro('') }} className="campo h-14 text-center tracking-[.3em]" />
+        {email && <p className="mb-2">Enviamos um e-mail para <b className="break-all">{email}</b>.</p>}
+        <ol className="mb-3 list-decimal space-y-1 pl-5"><li>Abra o e-mail e toque no link.</li><li>Se a página der erro, tudo bem: copie o endereço dela.</li><li>Volte aqui e cole.</li></ol>
+        <label className="sr-only" htmlFor="codigo">Link do e-mail</label>
+        <input id="codigo" autoComplete="one-time-code" autoCapitalize="none" spellCheck="false" placeholder="Cole o link aqui" value={codigo}
+          onChange={(e) => { setCodigo(e.target.value); setErro('') }} className="campo h-14" />
       </>}
       {erro && <p role="alert" className="mt-2 rounded-xl bg-white px-3 py-1.5 text-sm font-semibold text-[#B42318]">{erro}</p>}
-      <button className="btn mt-3 !bg-tinta !text-white disabled:!bg-[#E5E5E5] disabled:!text-[#6F6F6C]" disabled={ocupado || (enviado ? codigo.length < 6 : !email)}>
-        {ocupado ? 'Aguarde…' : enviado ? 'CONFIRMAR CÓDIGO' : 'CONTINUAR COM E-MAIL'}
+      <button className="btn mt-3 !bg-tinta !text-white disabled:!bg-[#E5E5E5] disabled:!text-[#6F6F6C]" disabled={ocupado || (enviado ? codigo.trim().length < 6 : !email)}>
+        {ocupado ? 'Aguarde…' : enviado ? 'ENTRAR' : 'CONTINUAR COM E-MAIL'}
       </button>
-      {enviado && <button type="button" onClick={() => { setEnviado(false); setCodigo(''); setErro('') }} className="mt-1 h-11 w-full text-sm font-semibold underline">Usar outro e-mail</button>}
+      {!enviado && !demo && <button type="button" onClick={() => { setEnviado(true); setErro('') }} className="mt-1 h-11 w-full text-sm font-semibold underline">Já recebi o link</button>}
+      {enviado && <button type="button" onClick={() => { setEnviado(false); setCodigo(''); setErro('') }} className="mt-1 h-11 w-full text-sm font-semibold underline">Pedir outro e-mail</button>}
       {demo && <p className="mt-2 text-center text-[13px] text-tinta-2">Modo demonstração: entra sem confirmar o e-mail.</p>}
     </form>
   )
