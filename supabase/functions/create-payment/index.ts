@@ -90,6 +90,10 @@ async function webhook(req: Request, url: URL) {
 const validade = 35 * 60_000 // o MP exige no mínimo 30 minutos para o Pix
 const isoBrasil = (ms: number) => new Date(ms - 3 * 3600_000).toISOString().replace('Z', '-03:00')
 
+// Quem compra sem cadastro não tem e-mail, mas o Pix do MP exige um: vai um endereço do pedido no domínio da loja.
+const temEmail = (p: Obj) => !!p.email && !p.email.endsWith('@cliente.invalid')
+const emailPix = (p: Obj) => temEmail(p) ? p.email : `pedido-${p.numero}@pastelaodelivery.netlify.app`
+
 async function pagar(pedido: Obj, urlRetorno: unknown) {
   if (pedido.status === 'cancelado') throw new Erro('Este pedido foi cancelado')
   if (pedido.pagamento_status === 'aprovado') return { status: 'aprovado' }
@@ -105,7 +109,7 @@ async function pagar(pedido: Obj, urlRetorno: unknown) {
       transaction_amount: Number(pedido.total),
       description: titulo,
       payment_method_id: 'pix',
-      payer: { email: pedido.email, first_name: pedido.nome },
+      payer: { email: emailPix(pedido), first_name: pedido.nome },
       external_reference: pedido.id,
       date_of_expiration: isoBrasil(expira),
       notification_url,
@@ -125,7 +129,7 @@ async function pagar(pedido: Obj, urlRetorno: unknown) {
     // Checkout Pro: o cartão é digitado na página do Mercado Pago, nunca passa pelo app.
     const pref = await mp('/checkout/preferences', {
       items: [{ id: pedido.id, title: titulo, quantity: 1, currency_id: 'BRL', unit_price: Number(pedido.total) }],
-      payer: { email: pedido.email, name: pedido.nome },
+      payer: { ...(temEmail(pedido) ? { email: pedido.email } : {}), name: pedido.nome },
       external_reference: pedido.id,
       back_urls: { success: volta.href, pending: volta.href, failure: volta.href },
       ...(volta.protocol === 'https:' ? { auto_return: 'approved' } : {}),
